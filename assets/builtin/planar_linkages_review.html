@@ -1,0 +1,1606 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; font-src data:; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="light">
+  <title>平面机构 · 全案例审核</title>
+  <style id="mechanical-drawing-theme">
+    :root { color-scheme: light; --page: #f5f5f7; --paper: #fff; --ink: #1d1d1f; --muted: #65656d; --blue: #0071e3; --line: #e3e3e8; }
+    * { box-sizing: border-box; }
+    html { background: var(--page); }
+    body { margin: 0; min-width: 0; color: var(--ink); background: var(--page); }
+    body, button, select, input { font: 400 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    button, select { -webkit-tap-highlight-color: transparent; }
+    button { color: inherit; cursor: pointer; }
+    button:disabled { cursor: default; color: #98989e; background: #f0f0f3; border-color: #ececf0; }
+    button:focus-visible, select:focus-visible, summary:focus-visible, iframe:focus-visible, a:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+    h1, h2, h3, p { overflow-wrap: anywhere; }
+    h1 { margin: 0; font-size: clamp(27px, 4vw, 40px); font-weight: 650; line-height: 1.2; letter-spacing: -.035em; }
+    h2 { margin: 0; font-size: 22px; font-weight: 620; line-height: 1.35; letter-spacing: -.015em; }
+    h3 { margin: 0 0 8px; font-size: 18px; font-weight: 600; }
+    p { margin: 0; }
+    .course { width: min(1200px, 100%); margin: 0 auto; padding: 26px 12px max(28px, env(safe-area-inset-bottom)); }
+    .course-header { padding: 0 3px 20px; }
+    .eyebrow { margin: 0 0 9px; color: var(--blue); font-size: 16px; font-weight: 600; }
+    .subtitle { max-width: 70ch; margin-top: 10px; color: var(--muted); line-height: 1.65; }
+    .source-note { margin-top: 10px; color: var(--muted); font-size: 16px; line-height: 1.6; }
+    .course-parts { margin-bottom: 14px; padding: 15px 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); }
+    .part-status { font-weight: 600; color: var(--blue); }
+    .part-note { margin-top: 6px; color: var(--muted); font-size: 15px; }
+    .part-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .part-links a { display: block; max-width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #dce4ed; border-radius: 10px; color: #0068cf; background: #f0f6fe; text-decoration: none; overflow-wrap: anywhere; font-size: 15px; }
+    .part-links a[aria-current="page"] { color: #fff; background: var(--blue); border-color: var(--blue); }
+    .chooser { padding: 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; }
+    .case-field { display: block; min-width: 0; }
+    .case-field-label { display: block; margin-bottom: 7px; font-size: 16px; font-weight: 550; }
+    #case-select { display: block; width: 100%; min-width: 0; max-width: 100%; min-height: 48px; padding: 10px 34px 10px 12px; border: 1px solid #d4d4db; border-radius: 12px; background: #fff; color: var(--ink); font-size: 16px; text-overflow: ellipsis; }
+    .case-navigation { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; margin-top: 10px; }
+    .nav-button { min-width: 0; min-height: 46px; padding: 9px 12px; border: 1px solid #dce4ed; border-radius: 11px; background: #f0f6fe; color: #0068cf; font-weight: 550; white-space: nowrap; }
+    .case-count { min-width: 64px; padding: 0 4px; text-align: center; color: var(--muted); font-variant-numeric: tabular-nums; font-size: 16px; }
+    .lesson-panel { margin-top: 18px; overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: var(--paper); }
+    .case-heading { padding: 18px 16px 14px; border-bottom: 1px solid #ededf1; }
+    .case-meta { display: flex; flex-wrap: wrap; gap: 5px 15px; margin-bottom: 7px; color: var(--muted); font-size: 16px; line-height: 1.6; }
+    .case-meta > span { min-width: 0; overflow-wrap: anywhere; }
+    .case-number { color: var(--blue); font-weight: 600; }
+    .case-category { color: #52667b; }
+    .model-summary { display: grid; gap: 14px; margin: 17px 0 0; padding-top: 16px; border-top: 1px solid #ededf1; }
+    .model-summary > div { display: grid; grid-template-columns: 5em minmax(0, 1fr); gap: 10px; min-width: 0; }
+    .model-summary dt { margin: 0; color: var(--muted); font-weight: 550; font-size: 16px; line-height: 1.7; }
+    .model-summary dd { min-width: 0; margin: 0; line-height: 1.7; }
+    .model-source-basis { margin-top: 6px; color: var(--muted); }
+    .model-list { margin: 0; padding-left: 19px; }
+    .model-list li { overflow-wrap: anywhere; }
+    .model-list li + li { margin-top: 5px; }
+    .frame-shell { position: relative; min-width: 0; background: #f5f5f7; }
+    /* The child lesson uses a 100vh app and its own scrolling content area.
+       Keep a bounded viewport; never feed its scrollHeight back into height. */
+    #lesson-frame { display: block; width: 100%; max-width: 100%; height: clamp(680px, 86vh, 940px); height: clamp(680px, 86svh, 940px); border: 0; background: #f5f5f7; }
+    .loading { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 24px; background: #f8f9fb; text-align: center; color: var(--muted); z-index: 2; }
+    .loading-symbol { width: 42px; height: 42px; border: 3px solid #dce9f8; border-top-color: var(--blue); border-radius: 50%; animation: loading-spin 1.1s linear infinite; }
+    .loading.is-error .loading-symbol { display: none; }
+    .retry-button { min-height: 46px; padding: 10px 18px; border: 1px solid #d0ddee; border-radius: 12px; background: #fff; color: #0068cf; font-size: 16px; }
+    .reading { display: grid; gap: 14px; margin-top: 18px; }
+    .reading-card { min-width: 0; padding: 18px; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); }
+    .reading-card h2 { margin-bottom: 10px; font-size: 20px; }
+    .reading-card p { line-height: 1.8; }
+    .principle-paragraph + .principle-paragraph { margin-top: 12px; }
+    .textbook-list { margin: 0; padding-left: 1.4em; line-height: 1.8; }
+    .textbook-list li { min-width: 0; overflow-wrap: anywhere; }
+    .textbook-list li + li { margin-top: 8px; }
+    .textbook-subheading { margin: 18px 0 8px; }
+    .textbook-subheading:first-child { margin-top: 0; }
+    .answer { margin-top: 18px; padding-top: 3px; border-top: 1px solid var(--line); }
+    .answer > summary { min-height: 48px; padding: 12px 0 8px; color: #0068cf; cursor: pointer; font-weight: 550; overflow-wrap: anywhere; }
+    .answer p { margin-top: 7px; padding: 12px 14px; border-radius: 12px; background: #f0f6ff; white-space: pre-wrap; }
+    .goal-card { background: #f0f6ff; border-color: #dce9f9; }
+    .pitfall-card { background: #fbfbfd; }
+    .pitfall-card h2 { color: #5c5662; }
+    .checks { margin-top: 14px; padding: 0 18px; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
+    .checks > summary { min-height: 58px; padding: 14px 0; cursor: pointer; font-size: 17px; font-weight: 550; overflow-wrap: anywhere; }
+    .checks-total { display: block; margin: 3px 0 0 19px; color: var(--muted); font-size: 16px; font-weight: 400; }
+    .checks-list { padding: 0; margin: 2px 0 16px; list-style: none; }
+    .check-item { min-width: 0; padding: 14px 0; border-top: 1px solid #ededf1; }
+    .check-heading { display: flex; align-items: flex-start; gap: 9px; min-width: 0; margin-bottom: 9px; }
+    .check-name { min-width: 0; margin: 0; font-size: 16px; font-weight: 550; overflow-wrap: anywhere; }
+    .check-badge { flex: 0 0 auto; padding: 2px 8px; border-radius: 7px; font-size: 16px; white-space: nowrap; background: #f3f3f6; color: #65656d; }
+    .check-badge.pass { background: #edf7ef; color: #297342; }
+    .check-badge.review { background: #fff4df; color: #8b611c; }
+    .check-values { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; }
+    .check-values > div { min-width: 0; padding: 10px 12px; border-radius: 10px; background: #f7f7fa; }
+    .check-values dt { margin: 0 0 4px; color: var(--muted); font-size: 16px; }
+    .check-values dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; font-size: 16px; }
+    .parameters { margin-bottom: 18px; }
+    .parameters pre { max-width: 100%; margin: 0; padding: 12px; border-radius: 10px; background: #f7f7fa; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; font: inherit; }
+    .usage-examples { margin-top: 14px; padding: 0 18px; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); }
+    .usage-examples > summary { min-height: 58px; padding: 14px 0; cursor: pointer; font-size: 17px; font-weight: 550; overflow-wrap: anywhere; }
+    .usage-count { display: block; margin: 3px 0 0 19px; color: var(--muted); font-size: 16px; font-weight: 400; }
+    .usage-item { min-width: 0; padding: 16px 0; border-top: 1px solid #ededf1; }
+    .usage-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .usage-heading h3 { min-width: 0; flex: 1 1 150px; margin: 0; font-size: 17px; }
+    .copy-prompt { flex: 0 0 auto; min-width: 96px; min-height: 44px; padding: 8px 13px; border: 1px solid #dce4ed; border-radius: 10px; background: #f0f6fe; color: #0068cf; font-size: 16px; }
+    .usage-prompt { padding: 12px 14px; border-radius: 12px; background: #f7f7fa; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.75; -webkit-user-select: text; user-select: text; }
+    .usage-status { margin-top: 9px; color: var(--muted); font-size: 16px; line-height: 1.6; }
+    .course-footer { margin: 18px 3px 0; color: var(--muted); line-height: 1.7; font-size: 16px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+    [hidden] { display: none !important; }
+    @keyframes loading-spin { to { transform: rotate(360deg); } }
+    @media (min-width: 800px) {
+      .course { padding: 36px 24px 40px; }
+      .chooser { display: grid; grid-template-columns: minmax(0, 1fr) minmax(290px, 340px); align-items: end; gap: 20px; padding: 18px; }
+      .case-navigation { margin: 0; padding-bottom: 1px; }
+      .case-heading { padding: 20px 22px 17px; }
+      .model-summary { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 22px; }
+      .model-summary > div { display: block; }
+      .model-summary dt { margin-bottom: 7px; }
+      .reading { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: start; }
+      .principles-card { grid-column: 1; grid-row: 1 / span 2; }
+      .goal-card, .pitfall-card { grid-column: 2; }
+      .reading-card { padding: 22px; }
+    }
+    @media (max-width: 420px) {
+      .course { padding-left: 10px; padding-right: 10px; }
+      .chooser { padding: 12px; }
+      .nav-button { padding-left: 8px; padding-right: 8px; }
+      .case-heading { padding-left: 14px; padding-right: 14px; }
+      .check-values { grid-template-columns: minmax(0, 1fr); }
+      #lesson-frame { height: clamp(680px, 90vh, 860px); height: clamp(680px, 90svh, 860px); }
+    }
+    @media (prefers-reduced-motion: reduce) { .loading-symbol { animation: none; } }
+  </style>
+  <style id="linkage-layout">    .aux-control { min-height: 44px; display: inline-flex; gap: 8px; align-items: center; cursor: pointer; padding: 0 3px; white-space: nowrap; }
+    .aux-control input { appearance: none; -webkit-appearance: none; width: 42px; height: 26px; margin: 0; border: 0; border-radius: 15px; background: #c9c9d0; position: relative; flex: 0 0 auto; cursor: pointer; }
+    .aux-control input::after { content: ""; width: 20px; height: 20px; position: absolute; top: 3px; left: 3px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px #0002; }
+    .aux-control input:checked { background: var(--blue); }
+    .aux-control input:checked::after { transform: translateX(16px); }
+    .aux-control input:disabled { opacity: .42; cursor: default; }
+    .tool-button { min-width: 44px; min-height: 44px; padding: 0 10px; border-radius: 11px; background: #f5f5f7; }
+    .zoom-symbol { font-size: 25px; line-height: 1; }
+
+    :root { --teal:#218579; --orange:#b96d24; }
+    a { color:var(--blue); }
+    button, input, select { max-width:100%; }
+    button { min-height:44px; padding:9px 14px; border:1px solid var(--line); border-radius:11px; background:#fff; font-weight:550; }
+    button:hover:not(:disabled) { filter:brightness(.98); }
+    button.primary { background:var(--blue); border-color:var(--blue); color:#fff; }
+    button.soft { color:#0068cf; background:#f0f6fe; border-color:#dce4ed; }
+    input:focus-visible { outline:3px solid var(--blue); outline-offset:3px; }
+    input[type="search"] { width:100%; min-height:48px; padding:10px 12px; border:1px solid #d4d4db; border-radius:12px; background:#fff; }
+    input[type="range"] { min-width:0; width:100%; height:44px; margin:0; accent-color:var(--blue); cursor:pointer; }
+    select { min-width:0; width:100%; min-height:48px; padding:10px 34px 10px 12px; border:1px solid #d4d4db; border-radius:12px; background:#fff; }
+    .edition { display:flex; gap:8px 18px; flex-wrap:wrap; align-items:center; margin-top:14px; color:var(--muted); }
+    .pill { display:inline-flex; align-items:center; gap:7px; padding:3px 9px; border-radius:7px; background:#edf7ef; color:#297342; }
+    .pill::before { content:""; width:7px; height:7px; background:#3a9467; border-radius:50%; }
+    .stats { display:flex; gap:12px 24px; flex-wrap:wrap; margin:0 3px 18px; color:var(--muted); }
+    .stats strong { color:var(--ink); font-size:22px; font-weight:600; font-variant-numeric:tabular-nums; margin-right:4px; }
+    .top-tabs { display:flex; gap:8px; margin-bottom:14px; }
+    .top-tabs button { min-height:46px; padding:9px 20px; }
+    .top-tabs button[aria-pressed="true"] { background:var(--blue); border-color:var(--blue); color:#fff; }
+    .card { min-width:0; border:1px solid var(--line); border-radius:18px; background:var(--paper); }
+    .filters { grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr; gap:14px; padding-bottom:14px; margin-bottom:12px; border-bottom:1px solid #ededf1; }
+    .field { display:block; min-width:0; }
+    .field>span { display:block; margin-bottom:7px; font-size:16px; font-weight:550; }
+    .tag { color:#52667b; }
+    .case-description { max-width:86ch; margin-top:9px; color:var(--muted); line-height:1.7; }
+    .notice { background:#fff6e7; border:1px solid #efd8b0; border-radius:12px; padding:12px 14px; line-height:1.7; color:#79551c; margin-top:14px; }
+    .workspace { display:grid; grid-template-columns:minmax(0,1fr) 290px; gap:16px; align-items:start; padding:18px; background:var(--page); }
+    .motion-card { overflow:hidden; }
+    .panel-header { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; padding:12px 14px; border-bottom:1px solid #f0f0f3; }
+    .panel-header h3 { margin:0; }
+    .panel-tools { display:flex; gap:4px; align-items:center; }
+    .panel-tools button { border:0; }
+    .canvas-grid { display:grid; grid-template-columns:1fr; min-width:0; }
+    .canvas-grid.cam-mode { grid-template-columns:1fr 1fr; }
+    .canvas-box { min-width:0; position:relative; background:#fff; }
+    .canvas-caption { position:absolute; top:13px; left:14px; color:var(--muted); pointer-events:none; background:rgba(255,255,255,.94); padding:0 3px; font-size:16px; }
+    #motion-canvas,#inverse-canvas { display:block; width:100%; height:430px; touch-action:none; }
+    #motion-canvas { cursor:grab; }
+    #motion-canvas:active { cursor:grabbing; }
+    .inverse-wrap { border-left:1px solid #ededf1; }
+    .legend { padding:12px 16px; display:flex; flex-wrap:wrap; gap:8px 16px; color:var(--muted); font-size:16px; }
+    .legend span { display:inline-flex; align-items:center; gap:6px; }
+    .swatch { width:13px; height:13px; border-radius:3px; background:var(--blue); }
+    .transport { border-top:1px solid #ededf1; padding:12px 16px; background:#fafafc; }
+    .angle-row { display:flex; align-items:center; gap:12px; }
+    .angle-row label { flex:0 0 auto; color:var(--muted); }
+    .angle-value { min-width:78px; text-align:right; color:var(--blue); font-size:20px; font-weight:600; font-variant-numeric:tabular-nums; }
+    .transport-buttons { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:8px; }
+    .transport-buttons .primary { min-width:105px; min-height:50px; border-radius:13px; font-size:17px; font-weight:600; }
+    .transport-buttons>button:not(.primary) { background:#e9e9ee; border-color:#e9e9ee; }
+    .speed-field { display:flex; align-items:center; gap:8px; margin-left:auto; }
+    .speed-field select { width:91px; min-height:44px; padding:8px 24px 8px 8px; }
+    .view-options { display:flex; gap:4px 14px; align-items:center; flex-wrap:wrap; padding-top:10px; margin-top:12px; border-top:1px solid #ededf1; }
+    .motion-note { color:var(--muted); margin-top:9px; line-height:1.65; font-size:16px; }
+    .sidebar { display:grid; gap:16px; }
+    .side-card { padding:16px; }
+    .side-card h3 { margin-bottom:12px; }
+    .output-fields,.metrics { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px; }
+    .metrics { margin-top:14px; }
+    .metric { min-width:0; background:#f7f7fa; border-radius:10px; padding:10px 12px; }
+    .metric-label { color:var(--muted); font-size:16px; }
+    .metric-value { display:block; font-size:20px; font-weight:600; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; line-height:1.4; }
+    #curve-canvas { display:block; width:100%; height:205px; margin-top:8px; touch-action:pan-y; cursor:crosshair; }
+    .curve-summary { color:var(--muted); font-size:16px; line-height:1.6; }
+    .proof-badge { display:inline-flex; padding:3px 8px; border-radius:7px; background:#edf7ef; color:#297342; font-size:16px; margin-bottom:12px; }
+    .proof-badge.review { background:#fff4df; color:#8b611c; }
+    .compact-dl { margin:0; display:grid; gap:10px; }
+    .compact-dl>div { display:flex; justify-content:space-between; gap:10px; align-items:baseline; }
+    .compact-dl dt { color:var(--muted); }
+    .compact-dl dd { margin:0; text-align:right; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+    .scope-note { font-size:16px; line-height:1.7; color:var(--muted); margin-top:13px; }
+    .details-grid { display:grid; grid-template-columns:1.2fr 1fr; gap:16px; padding:0 18px 18px; align-items:start; background:var(--page); }
+    details.card { padding:0 18px; }
+    details>summary { min-height:58px; display:list-item; cursor:pointer; padding:16px 0; font-weight:550; }
+    details .detail-content { padding:0 0 18px; }
+    .focus-list { margin:0; padding-left:22px; line-height:1.8; }
+    .focus-list li+li { margin-top:5px; }
+    .steps { margin:15px 0 0; padding-left:22px; line-height:1.8; }
+    .steps li { padding:7px 0; }
+    .table-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; text-align:left; font-size:16px; }
+    th,td { padding:10px 9px; border-bottom:1px solid #ededf1; vertical-align:top; overflow-wrap:anywhere; }
+    th { font-weight:550; color:var(--muted); background:#fafafd; }
+    .downloads { display:flex; gap:8px; flex-wrap:wrap; padding-top:14px; }
+    .source-note { overflow-wrap:anywhere; }
+    .audit-intro { padding:22px; margin-bottom:16px; }
+    .audit-intro p { margin-top:10px; line-height:1.75; color:var(--muted); }
+    .audit-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:17px; }
+    .audit-stats .metric-value { font-size:24px; }
+    .audit-section { padding:22px; margin-bottom:16px; }
+    .audit-section>p { margin:9px 0 16px; color:var(--muted); line-height:1.7; }
+    .status-pass { color:#297342; background:#edf7ef; border-radius:7px; padding:2px 8px; white-space:nowrap; }
+    .status-fail { color:#a22e2e; background:#fff0ee; border-radius:7px; padding:2px 8px; white-space:nowrap; }
+    .test-id { display:block; color:var(--muted); font-size:16px; margin-top:4px; word-break:break-word; }
+    .audit-switch { min-height:44px; white-space:nowrap; }
+    .boundary-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .boundary-item { padding:16px; background:#f8f8fa; border:1px solid #ededf1; border-radius:12px; }
+    .boundary-item p { color:var(--muted); line-height:1.65; margin:7px 0 12px; }
+    .empty { padding:24px; color:var(--muted); text-align:center; margin-top:18px; }
+    .fatal { padding:18px; margin-bottom:16px; border-radius:12px; background:#fff0ee; border:1px solid #edc7c0; color:#922d28; line-height:1.7; }
+    .load-card { display:flex; align-items:center; justify-content:center; gap:14px; padding:28px; margin-bottom:18px; color:var(--muted); }
+    .load-card .loading-symbol { width:26px; height:26px; flex:0 0 auto; }
+    @media(min-width:800px) { .filters { padding-bottom:16px; margin-bottom:0; } }
+    @media(max-width:1000px) { .workspace { grid-template-columns:1fr; } .sidebar { grid-template-columns:1fr 1fr; } }
+    @media(max-width:680px) { .details-grid,.sidebar { grid-template-columns:1fr; } .workspace { padding:12px; } .details-grid { padding:0 12px 12px; } .canvas-grid.cam-mode { grid-template-columns:1fr; } .inverse-wrap { border-left:0; border-top:1px solid #ededf1; } #motion-canvas { height:360px; } #inverse-canvas { height:320px; } .transport { padding:12px; } .transport-buttons { gap:7px; } .transport-buttons button { padding:9px 11px; } .transport-buttons .primary { min-width:96px; } .speed-field { margin-left:0; flex:1; justify-content:flex-end; } .speed-field select { width:86px; } .angle-row { gap:8px; } .angle-value { min-width:74px; } .boundary-list,.audit-stats { grid-template-columns:1fr; } .audit-section,.audit-intro { padding:18px; } .top-tabs button { flex:1; } }
+  
+    body:not(.maximized) #toggle-maximize {grid-column:1/-1;margin-top:6px}
+    .focus-only {display:none}
+    .maximized .focus-only {display:block}
+    .maximized .course {width:100%;height:100vh;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);display:flex;flex-direction:column}
+    .maximized :is(.course-header,.stats,.top-tabs,.course-footer,.case-field-label,.panel-header,.case-meta,.case-heading h2,.case-description,.motion-note) {display:none}
+    .maximized #explore-panel,.maximized #case-body,.maximized .motion-card {display:flex;flex-direction:column;min-height:0;flex:1;margin:0;border:0;border-radius:0}
+    .maximized .chooser {display:flex;align-items:center;gap:6px;padding:6px 10px;border:0;border-bottom:1px solid var(--line);border-radius:0}
+    .maximized .case-field {flex:1}
+    .maximized .case-navigation {margin:0;display:flex;gap:4px;padding:0}
+    .maximized .chooser button {padding:6px 12px;white-space:nowrap}
+    .maximized .case-heading {padding:0;border:0}
+    .maximized .notice {margin:0;padding:4px 10px;border-radius:0}
+    .maximized .workspace {display:flex;align-items:stretch;position:relative;flex:1;min-height:0;gap:0;padding:0}
+    .maximized .canvas-grid {flex:1;min-height:0;grid-template: minmax(0,1fr) / minmax(0,1fr)}
+    .maximized .canvas-box canvas {position:absolute;inset:0;height:100%!important;width:100%}
+    .maximized .canvas-caption {z-index:1}
+    .maximized:not(.inverse) #inverse-wrap,.maximized:not(.inspect) .sidebar,.maximized:not(.options) #options-box,.maximized:not(.filtering) .filters {display:none}
+    .maximized.inverse .cam-mode {grid-template-columns:1fr 1fr}
+    .maximized .sidebar {width:min(360px,100%);overflow:auto;display:block;background:var(--page);padding:8px;z-index:4}
+    .maximized .sidebar>* {margin-bottom:8px}
+    .maximized .details-grid {display:block;padding:0}
+    .maximized .filters,.maximized #options-box {position:absolute;z-index:8;right:8px;top:64px;background:white;border:1px solid var(--line);border-radius:16px;padding:14px;width:min(520px,100% - 16px);box-shadow:0 8px 32px #20354b22;max-height:70dvh;overflow:auto}
+    .maximized #options-box {top:6px;width:min(380px,100% - 16px)}
+    .maximized .legend {padding:8px 0}
+    .maximized .transport {display:flex;align-items:center;gap:14px;padding:6px 12px}
+    .maximized .transport-buttons {margin:0;order:-1;flex-wrap:nowrap}
+    .maximized .angle-row {flex:1;min-width:0}
+    .maximized .panel-tools {position:absolute;right:10px;top:8px;z-index:2}
+    .maximized .motion-card {position:relative;min-width:0}
+    .maximized button[aria-expanded=true],.maximized #toggle-inverse[aria-pressed=true] {color:white;background:var(--blue)}
+    #toggle-maximize {color:#0068cf}
+    @media(max-width:1000px){
+      .maximized .sidebar {position:absolute;inset:0 0 0 auto;box-shadow:-4px 0 24px #0001}
+      .maximized .case-count,.maximized .nav-text,.maximized .speed-field span,.maximized .angle-row label {display:none}
+      .maximized .chooser button {min-width:44px;padding:5px}
+      .maximized .canvas-caption {display:none}
+      .maximized .nav-button {font-size:22px}
+      .maximized .speed-field {margin:0}
+    }
+    @media(max-width:740px){
+      .maximized .chooser {padding:4px;gap:4px;flex-wrap:wrap}
+      .maximized .case-field {flex:1 1 calc(100% - 104px)}
+      .maximized .chooser>.focus-only,.maximized #toggle-maximize {flex:1 0 auto}
+      .maximized .filters {top:105px}
+      .maximized .transport {display:block;padding:2px 6px 6px}
+      .maximized .transport-buttons {gap:4px;justify-content:space-between}
+      .maximized .transport-buttons button {padding:4px;min-width:44px}
+      .maximized .transport-buttons .primary {min-width:78px;min-height:44px}
+      .maximized .speed-field select {width:72px;padding:4px}
+      .maximized.inverse .cam-mode {grid-template-columns:1fr}
+      .maximized.inverse .cam-mode>.canvas-box:first-child,.maximized.inverse .panel-tools {display:none}
+      .maximized.inverse .inverse-wrap .canvas-caption {display:block}
+      .maximized .panel-tools {top:4px;right:4px}
+    }
+    @media(max-width:355px){.maximized #reset {display:none}}
+    @media(max-height:500px) and (min-width:560px){
+      .maximized .chooser {flex-wrap:nowrap}
+      .maximized .chooser>.focus-only,.maximized #toggle-maximize {flex:0 0 auto}
+      .maximized .case-field {flex:1}
+      .maximized .transport {display:flex;gap:4px}
+      .maximized .transport-buttons button {padding:4px;min-width:44px;min-height:44px}
+      .maximized .filters {top:58px}
+    }
+  </style>
+</head>
+<!-- Bundled inflater licenses
+pako 2.1.0
+Source: https://github.com/nodeca/pako/tree/2.1.0
+Distribution: https://registry.npmjs.org/pako/-/pako-2.1.0.tgz
+Bundled pako_inflate.min.js SHA-256: fa226c8e1e3556993260e6a5c1fe94e225da59b3418a06811fdc51d308f8bb43
+
+(The MIT License)
+
+Copyright (C) 2014-2017 by Vitaly Puzrin and Andrei Tuputcyn
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+Zlib source notice (from lib/zlib/inflate.js):
+'use strict';
+
+// (C) 1995-2013 Jean-loup Gailly and Mark Adler
+// (C) 2014-2017 Vitaly Puzrin and Andrey Tupitsin
+//
+// This software is provided 'as-is', without any express or implied
+// warranty. In no event will the authors be held liable for any damages
+// arising from the use of this software.
+//
+// Permission is granted to anyone to use this software for any purpose,
+// including commercial applications, and to alter it and redistribute it
+// freely, subject to the following restrictions:
+//
+// 1. The origin of this software must not be misrepresented; you must not
+//   claim that you wrote the original software. If you use this software
+//   in a product, an acknowledgment in the product documentation would be
+//   appreciated but is not required.
+// 2. Altered source versions must be plainly marked as such, and must not be
+//   misrepresented as being the original software.
+// 3. This notice may not be removed or altered from any source distribution.
+
+
+-->
+<body class="maximized">
+<main class="course">
+  <header class="course-header">
+    <p class="eyebrow">平面机构 · 运动学案例与验证</p>
+    <h1>平面机构运动</h1>
+    <p class="subtitle">选择机构，拖动输入角，观察构件、运动副和输出轨迹。连杆与凸轮均由原始模型实时求解，可核对每个位置的坐标与验证依据。</p>
+    <div class="edition"><span class="pill">单文件 · 离线可用</span><span>平面视图审核稿 · 2026.12.30</span></div>
+  </header>
+  <div class="stats" aria-label="案例覆盖"><span><strong id="stat-primary">—</strong>个运动示例</span><span><strong id="stat-boundary">—</strong>个边界样例</span><span><strong id="stat-tests">—</strong>项自动验证</span></div>
+  <nav class="top-tabs" aria-label="页面内容"><button id="tab-explore" aria-pressed="true" disabled>运动案例</button><button id="tab-audit" aria-pressed="false" disabled>验证记录</button></nav>
+  <div id="fatal" class="fatal" role="alert" hidden></div>
+  <div id="loading-state" class="load-card card" role="status"><span class="loading-symbol" aria-hidden="true"></span><span>正在读取内置案例…</span></div>
+  <section id="explore-panel" hidden>
+    <section class="chooser" aria-label="选择机构案例">
+      <div class="filters">
+        <label class="field"><span>查找案例</span><input id="case-search" type="search" placeholder="机构名、编号或关键词" autocomplete="off"></label>
+        <label class="field"><span>机构类别</span><select id="category-select"><option value="">全部运动示例</option></select></label>
+      </div>
+      <label class="case-field" for="case-select"><span class="case-field-label">选择案例</span><select id="case-select" aria-describedby="case-count"></select></label>
+      <div class="case-navigation" aria-label="切换案例"><button id="case-prev" aria-label="上一案例" class="nav-button" type="button">←<span class="nav-text"> 上一案例</span></button><span id="case-count" class="case-count">0 / 0</span><button id="case-next" aria-label="下一案例" class="nav-button" type="button"><span class="nav-text">下一案例 </span>→</button></div>
+    <button class="focus-only" id="toggle-filters">筛选</button>
+      <button class="focus-only" id="toggle-options">显示</button>
+      <button class="focus-only" id="toggle-inverse" hidden>反转法</button>
+      <button class="focus-only" id="toggle-inspector">数据</button>
+      <button id="toggle-maximize">完整页面</button>
+    </section>
+    <div id="empty" class="empty card" hidden>没有匹配的案例，请调整搜索词或分类。</div>
+    <div id="case-body" class="lesson-panel">
+      <header class="case-heading">
+        <div class="case-meta"><span id="case-category" class="tag"></span><span id="case-id" class="case-number"></span></div>
+        <h2 id="case-title"></h2><p id="case-description" class="case-description"></p>
+        <div id="case-warning" class="notice" hidden></div>
+      </header>
+      <div class="workspace">
+        <section class="motion-card card" aria-label="机构运动视窗">
+          <div class="panel-header"><h3 id="motion-heading">构件与运动副</h3><div class="panel-tools"><button class="tool-button zoom-symbol" id="zoom-out" aria-label="缩小视图">−</button><button class="tool-button zoom-symbol" id="zoom-in" aria-label="放大视图">＋</button><button class="tool-button" id="fit-view" title="适应全图">全图</button></div></div>
+          <div id="canvas-grid" class="canvas-grid">
+            <div class="canvas-box"><span id="motion-caption" class="canvas-caption">平面机构 · 实时求解</span><canvas id="motion-canvas" aria-label="可拖动和缩放的二维机构运动图"></canvas></div>
+            <div id="inverse-wrap" class="canvas-box inverse-wrap" hidden><span class="canvas-caption">反转法 · 逐点构造轮廓</span><canvas id="inverse-canvas" aria-label="凸轮反转构造"></canvas></div>
+          </div>
+          <div id="legend" class="legend"><span><i class="swatch"></i>输入构件</span><span><i class="swatch teal"></i>连杆 / 刚体</span><span><i class="swatch orange"></i>观察点</span><span><i class="swatch gray"></i>固定支撑 / 导轨</span></div>
+          <div class="transport">
+            <div class="angle-row"><label for="angle-slider">输入角</label><input id="angle-slider" type="range" min="0" max="360" step="0.1" value="0"><output id="angle-value" class="angle-value">0.0°</output></div>
+            <div class="transport-buttons"><button id="play" class="primary">开始运动</button><button id="step-back" aria-label="后退一帧">−1.2°</button><button id="step-next" aria-label="前进一帧">＋1.2°</button><button id="reset">重播</button><label class="speed-field" for="speed"><span>速度</span><select id="speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label></div>
+            <div id="options-box"><div class="view-options"><label class="aux-control"><input id="show-trace" type="checkbox" checked>显示轨迹</label><label class="aux-control"><input id="show-labels" type="checkbox" checked>点名</label><label class="aux-control"><input id="show-guides" type="checkbox" checked>辅助线</label><label class="aux-control"><input id="show-joints" type="checkbox" checked>运动副符号</label><label class="aux-control"><input id="show-grid" type="checkbox">坐标网格</label></div>
+            </div><p id="motion-note" class="motion-note">拖动画面平移，滚轮或双指缩放。1× 为每圈 6 秒。绿色圆弧表示转动副，双向箭头表示移动副；点名、辅助线和轨迹可独立开关。</p>
+          </div>
+        </section>
+        <aside class="sidebar"><button class="focus-only soft" id="close-inspector">收起数据 ×</button><p class="focus-only" id="brief"></p>
+          <section class="side-card card">
+            <h3>观察输出</h3>
+            <div class="output-fields"><label class="field"><span>观察点</span><select id="point-select"></select></label><label class="field"><span>曲线</span><select id="component-select"><option value="x">x 坐标</option><option value="y">y 坐标</option><option value="s">行程 s</option></select></label></div>
+            <div class="metrics"><div class="metric"><span class="metric-label" id="metric-x-label">x / mm</span><strong class="metric-value" id="metric-x">—</strong></div><div class="metric"><span class="metric-label" id="metric-y-label">y / mm</span><strong class="metric-value" id="metric-y">—</strong></div></div>
+            <canvas id="curve-canvas" aria-label="输出坐标随输入角变化曲线，点击可定位角度"></canvas>
+            <p id="curve-summary" class="curve-summary"></p>
+          </section>
+          <section class="side-card card">
+            <h3>本例几何核验</h3><div id="case-proof-badge" class="proof-badge">0.1° 采样通过</div>
+            <dl class="compact-dl"><div><dt>采样姿态</dt><dd id="sample-count">—</dd></div><div><dt>最大约束残差</dt><dd id="max-residual">—</dd></div><div><dt>周期闭合误差</dt><dd id="closure-error">—</dd></div><div id="margin-row"><dt>导轨最小轴向余量</dt><dd id="guide-margin">—</dd></div><div id="live-row"><dt>当前姿态残差</dt><dd id="live-residual">—</dd></div></dl>
+            <p id="scope-note" class="scope-note">采样验证与连续可达性证明分别记录。</p>
+          </section>
+        </aside>
+      </div>
+      <div class="details-grid">
+        <details class="card" open><summary>看懂这个机构</summary><div class="detail-content"><ul id="focus-list" class="focus-list"></ul><ol id="step-list" class="steps"></ol></div></details>
+        <details class="card"><summary>尺寸、数据与来源</summary><div class="detail-content"><div class="table-wrap"><table><thead><tr><th>几何量</th><th>数值 / 说明</th></tr></thead><tbody id="parameter-table"></tbody></table></div><p id="dimension-note" class="source-note"></p><p id="source-note" class="source-note"></p><div class="downloads"><button id="download-coordinates" class="soft">每 10° 坐标</button><button id="download-model">模型参数</button><button id="download-report">核验记录</button></div></div></details>
+      </div>
+    </div>
+  </section>
+  <section id="audit-panel" hidden>
+    <div class="audit-intro card"><h2>全部案例，逐项核对。</h2><p>这里保留原有测试、浏览器求解对照及边界案例。预期拒绝的输入单独记录；“采样通过”不会替代连续性证明。</p><div class="audit-stats"><div class="metric"><span class="metric-label">主要运动示例</span><strong id="audit-primary" class="metric-value"></strong></div><div class="metric"><span class="metric-label">自动测试</span><strong id="audit-tests" class="metric-value"></strong></div><div class="metric"><span class="metric-label">几何采样步长</span><strong class="metric-value">0.1°</strong></div></div></div>
+    <section class="audit-section card"><h2>机构与凸轮覆盖</h2><p id="coverage-summary"></p><div class="table-wrap"><table class="audit-table"><thead><tr><th>案例</th><th>证据</th><th>残差 / mm</th><th>查看</th></tr></thead><tbody id="coverage-table"></tbody></table></div></section>
+    <section class="audit-section card"><h2>自动测试结果</h2><p id="test-summary"></p><div class="table-wrap"><table><thead><tr><th>测试与覆盖范围</th><th>结果</th></tr></thead><tbody id="test-table"></tbody></table></div></section>
+    <section class="audit-section card"><h2>边界与反例</h2><p>零行程、离散行程和不连续行程都沿用相同的反转公式。不连续反例保留角度检查，关闭自动播放。</p><div id="boundary-list" class="boundary-list"></div></section>
+    <section class="audit-section card"><h2>离线文件与数据完整性</h2><p id="compression-summary">案例、原始模型、来源与测试结果使用内置无损压缩保存。</p><p>浏览器在本地恢复完整数据；缺少原生 gzip 解压支持时使用随文件内置的解压器。</p></section>
+    <section class="audit-section card"><h2>使用范围</h2><p>已有案例使用确认的拓扑和声明的尺寸。新图仍需先确认刚体、运动副和装配分支。平面图按声明的刚体点组与运动副绘制，坐标保持原有尺寸和连接；交叉线不会自动形成铰点。</p><p>槽轮、棘轮、齿轮及目录中标为待验证的机构仍保留原有适用范围；没有可运行模型的方向不计入本页案例数量。</p><p id="build-provenance" class="source-note"></p></section>
+  </section>
+  <footer class="course-footer"><p>平面机构正向求解 · solve-planar-linkages</p><p>内置数据与代码均在本文件中。页面打开后无需联网、Python 或 AI 调用。</p></footer>
+</main>
+<noscript><p>请在浏览器中启用 JavaScript，以查看离线机构动画与案例。</p></noscript>
+<script id="review-data" type="application/json">{"schema_version":1,"encoding":"gzip-base64","raw_bytes":113037,"gzip_bytes":26214,"sha256":"71ba4baa3499f3dc6520b76f50e644399ec56c651c6870d1a9dcccaeae6c7781","payload":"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k4hUQtIVvNKCV1rwSgteacErLXilBa+04JUWvNKCV1rwSgteacErLXilBa905C+RwEQGEylMzmEiiZF0I42JPCYSmchkIpWJXCaSmchmIp2JfCYSmshoIqURvNKCV1rwSgteacErLXilTWRPkT5JuoJXWvBKC15pwSsteKUFr7TglRa80oJXWvBKC15pwSsdN34JXmnBKy14pQWvtOCVFrzSNvI2m98iz8+SruCVFrzSglda8EoLXmnBKy14pQWvtOCVFrzSglda8EoLXmnBKy14pQWvtOCVFrzSLjLGSBklXcErLXilBa+04JUWvNKCV1rwSgteacErLXilBa+04JUWvNKCV1rwSgteacErLXilBa+0j1w1klVJV/BKC17JTezyk58lXcGrOG2hBa+04JUWvNKCV1rwSgteacErLXilBa+04JUWvNKCVzpElhxpsqQreKUFr7TglRa80oJXWvBKC15pwSsteKUFr7TglRa80oJXWvBKC15pwSsteKUFr7TglU4jP48EXdIVvNKCV1rwSgteacErLXilBa+04JUWvNKCV1rwSgteacErLXilBa+04JUWvNKCV1rwSmdRGURpELVBFAeiDgSvjOCVEbwygldG8MoIXhnBKyN4ZQSvjOCVEbwygldG8MoIXhnBKyN4ZQSvjOCViRMpKqqSKEskXcErI3hlBK+M4JURvDKCV0bwygheGcErI3hlBK+M4JURvDKCV0bwygheGcErI3hlBK+MjnooCiJJV/DKCF4ZwSsjeGUEr4zglRG8MoJXRvDKCF4ZwSsjeGUEr0zUYFGERRUWZVjUYVGI5UosSjFJN4qxqMaiHIt6LAqyqMiiJIuaLIqyqMqiLBO8MoJXRvDKCF4ZwSsjeGUEr4zglbFRA0YRKOkKXhnBKyN4ZQSvjOCVEbwygldG8MoIXhnBKyN4ZQSvjOCVEbwygldG8MoIXhnBKyN4ZVxUn1F+SrqCV0bwygheGcErI3hlBK+M4JURvJIpvd9M7HmhNL3cNSnAOdQARm4TEyws2dlUQjGwWBcAURbUN3PeSKgDHwWNNt57CwmgJTADkXWZDeC5cpUlA8FPg/fBA49AixPtGYgB3PkspD4FxdVOggL+TjDKcDnNS3zGO97W5hG9NwE5YqD1GGUy3pGJHpM4ri0kMrvvgCQYjMDr5GWfMVhzThDmrhXDUtl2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"}</script>
+<script>/*! pako 2.1.0 https://github.com/nodeca/pako @license (MIT AND Zlib) */
+!function(e,t){"object"==typeof exports&&"undefined"!=typeof module?t(exports):"function"==typeof define&&define.amd?define(["exports"],t):t((e="undefined"!=typeof globalThis?globalThis:e||self).pako={})}(this,(function(e){"use strict";var t=(e,t,i,n)=>{let a=65535&e|0,r=e>>>16&65535|0,o=0;for(;0!==i;){o=i>2e3?2e3:i,i-=o;do{a=a+t[n++]|0,r=r+a|0}while(--o);a%=65521,r%=65521}return a|r<<16|0};const i=new Uint32Array((()=>{let e,t=[];for(var i=0;i<256;i++){e=i;for(var n=0;n<8;n++)e=1&e?3988292384^e>>>1:e>>>1;t[i]=e}return t})());var n=(e,t,n,a)=>{const r=i,o=a+n;e^=-1;for(let i=a;i<o;i++)e=e>>>8^r[255&(e^t[i])];return-1^e};const a=16209;var r=function(e,t){let i,n,r,o,s,l,d,f,c,h,u,w,b,m,k,_,g,p,v,x,y,E,R,A;const Z=e.state;i=e.next_in,R=e.input,n=i+(e.avail_in-5),r=e.next_out,A=e.output,o=r-(t-e.avail_out),s=r+(e.avail_out-257),l=Z.dmax,d=Z.wsize,f=Z.whave,c=Z.wnext,h=Z.window,u=Z.hold,w=Z.bits,b=Z.lencode,m=Z.distcode,k=(1<<Z.lenbits)-1,_=(1<<Z.distbits)-1;e:do{w<15&&(u+=R[i++]<<w,w+=8,u+=R[i++]<<w,w+=8),g=b[u&k];t:for(;;){if(p=g>>>24,u>>>=p,w-=p,p=g>>>16&255,0===p)A[r++]=65535&g;else{if(!(16&p)){if(0==(64&p)){g=b[(65535&g)+(u&(1<<p)-1)];continue t}if(32&p){Z.mode=16191;break e}e.msg="invalid literal/length code",Z.mode=a;break e}v=65535&g,p&=15,p&&(w<p&&(u+=R[i++]<<w,w+=8),v+=u&(1<<p)-1,u>>>=p,w-=p),w<15&&(u+=R[i++]<<w,w+=8,u+=R[i++]<<w,w+=8),g=m[u&_];i:for(;;){if(p=g>>>24,u>>>=p,w-=p,p=g>>>16&255,!(16&p)){if(0==(64&p)){g=m[(65535&g)+(u&(1<<p)-1)];continue i}e.msg="invalid distance code",Z.mode=a;break e}if(x=65535&g,p&=15,w<p&&(u+=R[i++]<<w,w+=8,w<p&&(u+=R[i++]<<w,w+=8)),x+=u&(1<<p)-1,x>l){e.msg="invalid distance too far back",Z.mode=a;break e}if(u>>>=p,w-=p,p=r-o,x>p){if(p=x-p,p>f&&Z.sane){e.msg="invalid distance too far back",Z.mode=a;break e}if(y=0,E=h,0===c){if(y+=d-p,p<v){v-=p;do{A[r++]=h[y++]}while(--p);y=r-x,E=A}}else if(c<p){if(y+=d+c-p,p-=c,p<v){v-=p;do{A[r++]=h[y++]}while(--p);if(y=0,c<v){p=c,v-=p;do{A[r++]=h[y++]}while(--p);y=r-x,E=A}}}else if(y+=c-p,p<v){v-=p;do{A[r++]=h[y++]}while(--p);y=r-x,E=A}for(;v>2;)A[r++]=E[y++],A[r++]=E[y++],A[r++]=E[y++],v-=3;v&&(A[r++]=E[y++],v>1&&(A[r++]=E[y++]))}else{y=r-x;do{A[r++]=A[y++],A[r++]=A[y++],A[r++]=A[y++],v-=3}while(v>2);v&&(A[r++]=A[y++],v>1&&(A[r++]=A[y++]))}break}}break}}while(i<n&&r<s);v=w>>3,i-=v,w-=v<<3,u&=(1<<w)-1,e.next_in=i,e.next_out=r,e.avail_in=i<n?n-i+5:5-(i-n),e.avail_out=r<s?s-r+257:257-(r-s),Z.hold=u,Z.bits=w};const o=15,s=new Uint16Array([3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258,0,0]),l=new Uint8Array([16,16,16,16,16,16,16,16,17,17,17,17,18,18,18,18,19,19,19,19,20,20,20,20,21,21,21,21,16,72,78]),d=new Uint16Array([1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577,0,0]),f=new Uint8Array([16,16,16,16,17,17,18,18,19,19,20,20,21,21,22,22,23,23,24,24,25,25,26,26,27,27,28,28,29,29,64,64]);var c=(e,t,i,n,a,r,c,h)=>{const u=h.bits;let w,b,m,k,_,g,p=0,v=0,x=0,y=0,E=0,R=0,A=0,Z=0,S=0,T=0,O=null;const U=new Uint16Array(16),D=new Uint16Array(16);let I,B,N,C=null;for(p=0;p<=o;p++)U[p]=0;for(v=0;v<n;v++)U[t[i+v]]++;for(E=u,y=o;y>=1&&0===U[y];y--);if(E>y&&(E=y),0===y)return a[r++]=20971520,a[r++]=20971520,h.bits=1,0;for(x=1;x<y&&0===U[x];x++);for(E<x&&(E=x),Z=1,p=1;p<=o;p++)if(Z<<=1,Z-=U[p],Z<0)return-1;if(Z>0&&(0===e||1!==y))return-1;for(D[1]=0,p=1;p<o;p++)D[p+1]=D[p]+U[p];for(v=0;v<n;v++)0!==t[i+v]&&(c[D[t[i+v]]++]=v);if(0===e?(O=C=c,g=20):1===e?(O=s,C=l,g=257):(O=d,C=f,g=0),T=0,v=0,p=x,_=r,R=E,A=0,m=-1,S=1<<E,k=S-1,1===e&&S>852||2===e&&S>592)return 1;for(;;){I=p-A,c[v]+1<g?(B=0,N=c[v]):c[v]>=g?(B=C[c[v]-g],N=O[c[v]-g]):(B=96,N=0),w=1<<p-A,b=1<<R,x=b;do{b-=w,a[_+(T>>A)+b]=I<<24|B<<16|N|0}while(0!==b);for(w=1<<p-1;T&w;)w>>=1;if(0!==w?(T&=w-1,T+=w):T=0,v++,0==--U[p]){if(p===y)break;p=t[i+c[v]]}if(p>E&&(T&k)!==m){for(0===A&&(A=E),_+=x,R=p-A,Z=1<<R;R+A<y&&(Z-=U[R+A],!(Z<=0));)R++,Z<<=1;if(S+=1<<R,1===e&&S>852||2===e&&S>592)return 1;m=T&k,a[m]=E<<24|R<<16|_-r|0}}return 0!==T&&(a[_+T]=p-A<<24|64<<16|0),h.bits=E,0},h={Z_NO_FLUSH:0,Z_PARTIAL_FLUSH:1,Z_SYNC_FLUSH:2,Z_FULL_FLUSH:3,Z_FINISH:4,Z_BLOCK:5,Z_TREES:6,Z_OK:0,Z_STREAM_END:1,Z_NEED_DICT:2,Z_ERRNO:-1,Z_STREAM_ERROR:-2,Z_DATA_ERROR:-3,Z_MEM_ERROR:-4,Z_BUF_ERROR:-5,Z_NO_COMPRESSION:0,Z_BEST_SPEED:1,Z_BEST_COMPRESSION:9,Z_DEFAULT_COMPRESSION:-1,Z_FILTERED:1,Z_HUFFMAN_ONLY:2,Z_RLE:3,Z_FIXED:4,Z_DEFAULT_STRATEGY:0,Z_BINARY:0,Z_TEXT:1,Z_UNKNOWN:2,Z_DEFLATED:8};const{Z_FINISH:u,Z_BLOCK:w,Z_TREES:b,Z_OK:m,Z_STREAM_END:k,Z_NEED_DICT:_,Z_STREAM_ERROR:g,Z_DATA_ERROR:p,Z_MEM_ERROR:v,Z_BUF_ERROR:x,Z_DEFLATED:y}=h,E=16180,R=16190,A=16191,Z=16192,S=16194,T=16199,O=16200,U=16206,D=16209,I=e=>(e>>>24&255)+(e>>>8&65280)+((65280&e)<<8)+((255&e)<<24);function B(){this.strm=null,this.mode=0,this.last=!1,this.wrap=0,this.havedict=!1,this.flags=0,this.dmax=0,this.check=0,this.total=0,this.head=null,this.wbits=0,this.wsize=0,this.whave=0,this.wnext=0,this.window=null,this.hold=0,this.bits=0,this.length=0,this.offset=0,this.extra=0,this.lencode=null,this.distcode=null,this.lenbits=0,this.distbits=0,this.ncode=0,this.nlen=0,this.ndist=0,this.have=0,this.next=null,this.lens=new Uint16Array(320),this.work=new Uint16Array(288),this.lendyn=null,this.distdyn=null,this.sane=0,this.back=0,this.was=0}const N=e=>{if(!e)return 1;const t=e.state;return!t||t.strm!==e||t.mode<E||t.mode>16211?1:0},C=e=>{if(N(e))return g;const t=e.state;return e.total_in=e.total_out=t.total=0,e.msg="",t.wrap&&(e.adler=1&t.wrap),t.mode=E,t.last=0,t.havedict=0,t.flags=-1,t.dmax=32768,t.head=null,t.hold=0,t.bits=0,t.lencode=t.lendyn=new Int32Array(852),t.distcode=t.distdyn=new Int32Array(592),t.sane=1,t.back=-1,m},z=e=>{if(N(e))return g;const t=e.state;return t.wsize=0,t.whave=0,t.wnext=0,C(e)},F=(e,t)=>{let i;if(N(e))return g;const n=e.state;return t<0?(i=0,t=-t):(i=5+(t>>4),t<48&&(t&=15)),t&&(t<8||t>15)?g:(null!==n.window&&n.wbits!==t&&(n.window=null),n.wrap=i,n.wbits=t,z(e))},L=(e,t)=>{if(!e)return g;const i=new B;e.state=i,i.strm=e,i.window=null,i.mode=E;const n=F(e,t);return n!==m&&(e.state=null),n};let M,H,j=!0;const K=e=>{if(j){M=new Int32Array(512),H=new Int32Array(32);let t=0;for(;t<144;)e.lens[t++]=8;for(;t<256;)e.lens[t++]=9;for(;t<280;)e.lens[t++]=7;for(;t<288;)e.lens[t++]=8;for(c(1,e.lens,0,288,M,0,e.work,{bits:9}),t=0;t<32;)e.lens[t++]=5;c(2,e.lens,0,32,H,0,e.work,{bits:5}),j=!1}e.lencode=M,e.lenbits=9,e.distcode=H,e.distbits=5},P=(e,t,i,n)=>{let a;const r=e.state;return null===r.window&&(r.wsize=1<<r.wbits,r.wnext=0,r.whave=0,r.window=new Uint8Array(r.wsize)),n>=r.wsize?(r.window.set(t.subarray(i-r.wsize,i),0),r.wnext=0,r.whave=r.wsize):(a=r.wsize-r.wnext,a>n&&(a=n),r.window.set(t.subarray(i-n,i-n+a),r.wnext),(n-=a)?(r.window.set(t.subarray(i-n,i),0),r.wnext=n,r.whave=r.wsize):(r.wnext+=a,r.wnext===r.wsize&&(r.wnext=0),r.whave<r.wsize&&(r.whave+=a))),0};var Y={inflateReset:z,inflateReset2:F,inflateResetKeep:C,inflateInit:e=>L(e,15),inflateInit2:L,inflate:(e,i)=>{let a,o,s,l,d,f,h,B,C,z,F,L,M,H,j,Y,G,X,W,q,J,Q,V=0;const $=new Uint8Array(4);let ee,te;const ie=new Uint8Array([16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15]);if(N(e)||!e.output||!e.input&&0!==e.avail_in)return g;a=e.state,a.mode===A&&(a.mode=Z),d=e.next_out,s=e.output,h=e.avail_out,l=e.next_in,o=e.input,f=e.avail_in,B=a.hold,C=a.bits,z=f,F=h,Q=m;e:for(;;)switch(a.mode){case E:if(0===a.wrap){a.mode=Z;break}for(;C<16;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}if(2&a.wrap&&35615===B){0===a.wbits&&(a.wbits=15),a.check=0,$[0]=255&B,$[1]=B>>>8&255,a.check=n(a.check,$,2,0),B=0,C=0,a.mode=16181;break}if(a.head&&(a.head.done=!1),!(1&a.wrap)||(((255&B)<<8)+(B>>8))%31){e.msg="incorrect header check",a.mode=D;break}if((15&B)!==y){e.msg="unknown compression method",a.mode=D;break}if(B>>>=4,C-=4,J=8+(15&B),0===a.wbits&&(a.wbits=J),J>15||J>a.wbits){e.msg="invalid window size",a.mode=D;break}a.dmax=1<<a.wbits,a.flags=0,e.adler=a.check=1,a.mode=512&B?16189:A,B=0,C=0;break;case 16181:for(;C<16;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}if(a.flags=B,(255&a.flags)!==y){e.msg="unknown compression method",a.mode=D;break}if(57344&a.flags){e.msg="unknown header flags set",a.mode=D;break}a.head&&(a.head.text=B>>8&1),512&a.flags&&4&a.wrap&&($[0]=255&B,$[1]=B>>>8&255,a.check=n(a.check,$,2,0)),B=0,C=0,a.mode=16182;case 16182:for(;C<32;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}a.head&&(a.head.time=B),512&a.flags&&4&a.wrap&&($[0]=255&B,$[1]=B>>>8&255,$[2]=B>>>16&255,$[3]=B>>>24&255,a.check=n(a.check,$,4,0)),B=0,C=0,a.mode=16183;case 16183:for(;C<16;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}a.head&&(a.head.xflags=255&B,a.head.os=B>>8),512&a.flags&&4&a.wrap&&($[0]=255&B,$[1]=B>>>8&255,a.check=n(a.check,$,2,0)),B=0,C=0,a.mode=16184;case 16184:if(1024&a.flags){for(;C<16;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}a.length=B,a.head&&(a.head.extra_len=B),512&a.flags&&4&a.wrap&&($[0]=255&B,$[1]=B>>>8&255,a.check=n(a.check,$,2,0)),B=0,C=0}else a.head&&(a.head.extra=null);a.mode=16185;case 16185:if(1024&a.flags&&(L=a.length,L>f&&(L=f),L&&(a.head&&(J=a.head.extra_len-a.length,a.head.extra||(a.head.extra=new Uint8Array(a.head.extra_len)),a.head.extra.set(o.subarray(l,l+L),J)),512&a.flags&&4&a.wrap&&(a.check=n(a.check,o,L,l)),f-=L,l+=L,a.length-=L),a.length))break e;a.length=0,a.mode=16186;case 16186:if(2048&a.flags){if(0===f)break e;L=0;do{J=o[l+L++],a.head&&J&&a.length<65536&&(a.head.name+=String.fromCharCode(J))}while(J&&L<f);if(512&a.flags&&4&a.wrap&&(a.check=n(a.check,o,L,l)),f-=L,l+=L,J)break e}else a.head&&(a.head.name=null);a.length=0,a.mode=16187;case 16187:if(4096&a.flags){if(0===f)break e;L=0;do{J=o[l+L++],a.head&&J&&a.length<65536&&(a.head.comment+=String.fromCharCode(J))}while(J&&L<f);if(512&a.flags&&4&a.wrap&&(a.check=n(a.check,o,L,l)),f-=L,l+=L,J)break e}else a.head&&(a.head.comment=null);a.mode=16188;case 16188:if(512&a.flags){for(;C<16;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}if(4&a.wrap&&B!==(65535&a.check)){e.msg="header crc mismatch",a.mode=D;break}B=0,C=0}a.head&&(a.head.hcrc=a.flags>>9&1,a.head.done=!0),e.adler=a.check=0,a.mode=A;break;case 16189:for(;C<32;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}e.adler=a.check=I(B),B=0,C=0,a.mode=R;case R:if(0===a.havedict)return e.next_out=d,e.avail_out=h,e.next_in=l,e.avail_in=f,a.hold=B,a.bits=C,_;e.adler=a.check=1,a.mode=A;case A:if(i===w||i===b)break e;case Z:if(a.last){B>>>=7&C,C-=7&C,a.mode=U;break}for(;C<3;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}switch(a.last=1&B,B>>>=1,C-=1,3&B){case 0:a.mode=16193;break;case 1:if(K(a),a.mode=T,i===b){B>>>=2,C-=2;break e}break;case 2:a.mode=16196;break;case 3:e.msg="invalid block type",a.mode=D}B>>>=2,C-=2;break;case 16193:for(B>>>=7&C,C-=7&C;C<32;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}if((65535&B)!=(B>>>16^65535)){e.msg="invalid stored block lengths",a.mode=D;break}if(a.length=65535&B,B=0,C=0,a.mode=S,i===b)break e;case S:a.mode=16195;case 16195:if(L=a.length,L){if(L>f&&(L=f),L>h&&(L=h),0===L)break e;s.set(o.subarray(l,l+L),d),f-=L,l+=L,h-=L,d+=L,a.length-=L;break}a.mode=A;break;case 16196:for(;C<14;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}if(a.nlen=257+(31&B),B>>>=5,C-=5,a.ndist=1+(31&B),B>>>=5,C-=5,a.ncode=4+(15&B),B>>>=4,C-=4,a.nlen>286||a.ndist>30){e.msg="too many length or distance symbols",a.mode=D;break}a.have=0,a.mode=16197;case 16197:for(;a.have<a.ncode;){for(;C<3;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}a.lens[ie[a.have++]]=7&B,B>>>=3,C-=3}for(;a.have<19;)a.lens[ie[a.have++]]=0;if(a.lencode=a.lendyn,a.lenbits=7,ee={bits:a.lenbits},Q=c(0,a.lens,0,19,a.lencode,0,a.work,ee),a.lenbits=ee.bits,Q){e.msg="invalid code lengths set",a.mode=D;break}a.have=0,a.mode=16198;case 16198:for(;a.have<a.nlen+a.ndist;){for(;V=a.lencode[B&(1<<a.lenbits)-1],j=V>>>24,Y=V>>>16&255,G=65535&V,!(j<=C);){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}if(G<16)B>>>=j,C-=j,a.lens[a.have++]=G;else{if(16===G){for(te=j+2;C<te;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}if(B>>>=j,C-=j,0===a.have){e.msg="invalid bit length repeat",a.mode=D;break}J=a.lens[a.have-1],L=3+(3&B),B>>>=2,C-=2}else if(17===G){for(te=j+3;C<te;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}B>>>=j,C-=j,J=0,L=3+(7&B),B>>>=3,C-=3}else{for(te=j+7;C<te;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}B>>>=j,C-=j,J=0,L=11+(127&B),B>>>=7,C-=7}if(a.have+L>a.nlen+a.ndist){e.msg="invalid bit length repeat",a.mode=D;break}for(;L--;)a.lens[a.have++]=J}}if(a.mode===D)break;if(0===a.lens[256]){e.msg="invalid code -- missing end-of-block",a.mode=D;break}if(a.lenbits=9,ee={bits:a.lenbits},Q=c(1,a.lens,0,a.nlen,a.lencode,0,a.work,ee),a.lenbits=ee.bits,Q){e.msg="invalid literal/lengths set",a.mode=D;break}if(a.distbits=6,a.distcode=a.distdyn,ee={bits:a.distbits},Q=c(2,a.lens,a.nlen,a.ndist,a.distcode,0,a.work,ee),a.distbits=ee.bits,Q){e.msg="invalid distances set",a.mode=D;break}if(a.mode=T,i===b)break e;case T:a.mode=O;case O:if(f>=6&&h>=258){e.next_out=d,e.avail_out=h,e.next_in=l,e.avail_in=f,a.hold=B,a.bits=C,r(e,F),d=e.next_out,s=e.output,h=e.avail_out,l=e.next_in,o=e.input,f=e.avail_in,B=a.hold,C=a.bits,a.mode===A&&(a.back=-1);break}for(a.back=0;V=a.lencode[B&(1<<a.lenbits)-1],j=V>>>24,Y=V>>>16&255,G=65535&V,!(j<=C);){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}if(Y&&0==(240&Y)){for(X=j,W=Y,q=G;V=a.lencode[q+((B&(1<<X+W)-1)>>X)],j=V>>>24,Y=V>>>16&255,G=65535&V,!(X+j<=C);){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}B>>>=X,C-=X,a.back+=X}if(B>>>=j,C-=j,a.back+=j,a.length=G,0===Y){a.mode=16205;break}if(32&Y){a.back=-1,a.mode=A;break}if(64&Y){e.msg="invalid literal/length code",a.mode=D;break}a.extra=15&Y,a.mode=16201;case 16201:if(a.extra){for(te=a.extra;C<te;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}a.length+=B&(1<<a.extra)-1,B>>>=a.extra,C-=a.extra,a.back+=a.extra}a.was=a.length,a.mode=16202;case 16202:for(;V=a.distcode[B&(1<<a.distbits)-1],j=V>>>24,Y=V>>>16&255,G=65535&V,!(j<=C);){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}if(0==(240&Y)){for(X=j,W=Y,q=G;V=a.distcode[q+((B&(1<<X+W)-1)>>X)],j=V>>>24,Y=V>>>16&255,G=65535&V,!(X+j<=C);){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}B>>>=X,C-=X,a.back+=X}if(B>>>=j,C-=j,a.back+=j,64&Y){e.msg="invalid distance code",a.mode=D;break}a.offset=G,a.extra=15&Y,a.mode=16203;case 16203:if(a.extra){for(te=a.extra;C<te;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}a.offset+=B&(1<<a.extra)-1,B>>>=a.extra,C-=a.extra,a.back+=a.extra}if(a.offset>a.dmax){e.msg="invalid distance too far back",a.mode=D;break}a.mode=16204;case 16204:if(0===h)break e;if(L=F-h,a.offset>L){if(L=a.offset-L,L>a.whave&&a.sane){e.msg="invalid distance too far back",a.mode=D;break}L>a.wnext?(L-=a.wnext,M=a.wsize-L):M=a.wnext-L,L>a.length&&(L=a.length),H=a.window}else H=s,M=d-a.offset,L=a.length;L>h&&(L=h),h-=L,a.length-=L;do{s[d++]=H[M++]}while(--L);0===a.length&&(a.mode=O);break;case 16205:if(0===h)break e;s[d++]=a.length,h--,a.mode=O;break;case U:if(a.wrap){for(;C<32;){if(0===f)break e;f--,B|=o[l++]<<C,C+=8}if(F-=h,e.total_out+=F,a.total+=F,4&a.wrap&&F&&(e.adler=a.check=a.flags?n(a.check,s,F,d-F):t(a.check,s,F,d-F)),F=h,4&a.wrap&&(a.flags?B:I(B))!==a.check){e.msg="incorrect data check",a.mode=D;break}B=0,C=0}a.mode=16207;case 16207:if(a.wrap&&a.flags){for(;C<32;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}if(4&a.wrap&&B!==(4294967295&a.total)){e.msg="incorrect length check",a.mode=D;break}B=0,C=0}a.mode=16208;case 16208:Q=k;break e;case D:Q=p;break e;case 16210:return v;default:return g}return e.next_out=d,e.avail_out=h,e.next_in=l,e.avail_in=f,a.hold=B,a.bits=C,(a.wsize||F!==e.avail_out&&a.mode<D&&(a.mode<U||i!==u))&&P(e,e.output,e.next_out,F-e.avail_out),z-=e.avail_in,F-=e.avail_out,e.total_in+=z,e.total_out+=F,a.total+=F,4&a.wrap&&F&&(e.adler=a.check=a.flags?n(a.check,s,F,e.next_out-F):t(a.check,s,F,e.next_out-F)),e.data_type=a.bits+(a.last?64:0)+(a.mode===A?128:0)+(a.mode===T||a.mode===S?256:0),(0===z&&0===F||i===u)&&Q===m&&(Q=x),Q},inflateEnd:e=>{if(N(e))return g;let t=e.state;return t.window&&(t.window=null),e.state=null,m},inflateGetHeader:(e,t)=>{if(N(e))return g;const i=e.state;return 0==(2&i.wrap)?g:(i.head=t,t.done=!1,m)},inflateSetDictionary:(e,i)=>{const n=i.length;let a,r,o;return N(e)?g:(a=e.state,0!==a.wrap&&a.mode!==R?g:a.mode===R&&(r=1,r=t(r,i,n,0),r!==a.check)?p:(o=P(e,i,n,n),o?(a.mode=16210,v):(a.havedict=1,m)))},inflateInfo:"pako inflate (from Nodeca project)"};const G=(e,t)=>Object.prototype.hasOwnProperty.call(e,t);var X=function(e){const t=Array.prototype.slice.call(arguments,1);for(;t.length;){const i=t.shift();if(i){if("object"!=typeof i)throw new TypeError(i+"must be non-object");for(const t in i)G(i,t)&&(e[t]=i[t])}}return e},W=e=>{let t=0;for(let i=0,n=e.length;i<n;i++)t+=e[i].length;const i=new Uint8Array(t);for(let t=0,n=0,a=e.length;t<a;t++){let a=e[t];i.set(a,n),n+=a.length}return i};let q=!0;try{String.fromCharCode.apply(null,new Uint8Array(1))}catch(e){q=!1}const J=new Uint8Array(256);for(let e=0;e<256;e++)J[e]=e>=252?6:e>=248?5:e>=240?4:e>=224?3:e>=192?2:1;J[254]=J[254]=1;var Q=e=>{if("function"==typeof TextEncoder&&TextEncoder.prototype.encode)return(new TextEncoder).encode(e);let t,i,n,a,r,o=e.length,s=0;for(a=0;a<o;a++)i=e.charCodeAt(a),55296==(64512&i)&&a+1<o&&(n=e.charCodeAt(a+1),56320==(64512&n)&&(i=65536+(i-55296<<10)+(n-56320),a++)),s+=i<128?1:i<2048?2:i<65536?3:4;for(t=new Uint8Array(s),r=0,a=0;r<s;a++)i=e.charCodeAt(a),55296==(64512&i)&&a+1<o&&(n=e.charCodeAt(a+1),56320==(64512&n)&&(i=65536+(i-55296<<10)+(n-56320),a++)),i<128?t[r++]=i:i<2048?(t[r++]=192|i>>>6,t[r++]=128|63&i):i<65536?(t[r++]=224|i>>>12,t[r++]=128|i>>>6&63,t[r++]=128|63&i):(t[r++]=240|i>>>18,t[r++]=128|i>>>12&63,t[r++]=128|i>>>6&63,t[r++]=128|63&i);return t},V=(e,t)=>{const i=t||e.length;if("function"==typeof TextDecoder&&TextDecoder.prototype.decode)return(new TextDecoder).decode(e.subarray(0,t));let n,a;const r=new Array(2*i);for(a=0,n=0;n<i;){let t=e[n++];if(t<128){r[a++]=t;continue}let o=J[t];if(o>4)r[a++]=65533,n+=o-1;else{for(t&=2===o?31:3===o?15:7;o>1&&n<i;)t=t<<6|63&e[n++],o--;o>1?r[a++]=65533:t<65536?r[a++]=t:(t-=65536,r[a++]=55296|t>>10&1023,r[a++]=56320|1023&t)}}return((e,t)=>{if(t<65534&&e.subarray&&q)return String.fromCharCode.apply(null,e.length===t?e:e.subarray(0,t));let i="";for(let n=0;n<t;n++)i+=String.fromCharCode(e[n]);return i})(r,a)},$=(e,t)=>{(t=t||e.length)>e.length&&(t=e.length);let i=t-1;for(;i>=0&&128==(192&e[i]);)i--;return i<0||0===i?t:i+J[e[i]]>t?i:t},ee={2:"need dictionary",1:"stream end",0:"","-1":"file error","-2":"stream error","-3":"data error","-4":"insufficient memory","-5":"buffer error","-6":"incompatible version"};var te=function(){this.input=null,this.next_in=0,this.avail_in=0,this.total_in=0,this.output=null,this.next_out=0,this.avail_out=0,this.total_out=0,this.msg="",this.state=null,this.data_type=2,this.adler=0};var ie=function(){this.text=0,this.time=0,this.xflags=0,this.os=0,this.extra=null,this.extra_len=0,this.name="",this.comment="",this.hcrc=0,this.done=!1};const ne=Object.prototype.toString,{Z_NO_FLUSH:ae,Z_FINISH:re,Z_OK:oe,Z_STREAM_END:se,Z_NEED_DICT:le,Z_STREAM_ERROR:de,Z_DATA_ERROR:fe,Z_MEM_ERROR:ce}=h;function he(e){this.options=X({chunkSize:65536,windowBits:15,to:""},e||{});const t=this.options;t.raw&&t.windowBits>=0&&t.windowBits<16&&(t.windowBits=-t.windowBits,0===t.windowBits&&(t.windowBits=-15)),!(t.windowBits>=0&&t.windowBits<16)||e&&e.windowBits||(t.windowBits+=32),t.windowBits>15&&t.windowBits<48&&0==(15&t.windowBits)&&(t.windowBits|=15),this.err=0,this.msg="",this.ended=!1,this.chunks=[],this.strm=new te,this.strm.avail_out=0;let i=Y.inflateInit2(this.strm,t.windowBits);if(i!==oe)throw new Error(ee[i]);if(this.header=new ie,Y.inflateGetHeader(this.strm,this.header),t.dictionary&&("string"==typeof t.dictionary?t.dictionary=Q(t.dictionary):"[object ArrayBuffer]"===ne.call(t.dictionary)&&(t.dictionary=new Uint8Array(t.dictionary)),t.raw&&(i=Y.inflateSetDictionary(this.strm,t.dictionary),i!==oe)))throw new Error(ee[i])}function ue(e,t){const i=new he(t);if(i.push(e),i.err)throw i.msg||ee[i.err];return i.result}he.prototype.push=function(e,t){const i=this.strm,n=this.options.chunkSize,a=this.options.dictionary;let r,o,s;if(this.ended)return!1;for(o=t===~~t?t:!0===t?re:ae,"[object ArrayBuffer]"===ne.call(e)?i.input=new Uint8Array(e):i.input=e,i.next_in=0,i.avail_in=i.input.length;;){for(0===i.avail_out&&(i.output=new Uint8Array(n),i.next_out=0,i.avail_out=n),r=Y.inflate(i,o),r===le&&a&&(r=Y.inflateSetDictionary(i,a),r===oe?r=Y.inflate(i,o):r===fe&&(r=le));i.avail_in>0&&r===se&&i.state.wrap>0&&0!==e[i.next_in];)Y.inflateReset(i),r=Y.inflate(i,o);switch(r){case de:case fe:case le:case ce:return this.onEnd(r),this.ended=!0,!1}if(s=i.avail_out,i.next_out&&(0===i.avail_out||r===se))if("string"===this.options.to){let e=$(i.output,i.next_out),t=i.next_out-e,a=V(i.output,e);i.next_out=t,i.avail_out=n-t,t&&i.output.set(i.output.subarray(e,e+t),0),this.onData(a)}else this.onData(i.output.length===i.next_out?i.output:i.output.subarray(0,i.next_out));if(r!==oe||0!==s){if(r===se)return r=Y.inflateEnd(this.strm),this.onEnd(r),this.ended=!0,!0;if(0===i.avail_in)break}}return!0},he.prototype.onData=function(e){this.chunks.push(e)},he.prototype.onEnd=function(e){e===oe&&("string"===this.options.to?this.result=this.chunks.join(""):this.result=W(this.chunks)),this.chunks=[],this.err=e,this.msg=this.strm.msg};var we=he,be=ue,me=function(e,t){return(t=t||{}).raw=!0,ue(e,t)},ke=ue,_e=h,ge={Inflate:we,inflate:be,inflateRaw:me,ungzip:ke,constants:_e};e.Inflate=we,e.constants=_e,e.default=ge,e.inflate=be,e.inflateRaw=me,e.ungzip=ke,Object.defineProperty(e,"__esModule",{value:!0})}));
+</script>
+<script>/* Offline lossless catalog decoder. The gzip inflater is bundled locally. */
+(function (root) {
+  'use strict';
+  const LIMIT = 10000000;
+  let lastInfo = null;
+  function requireThat(condition, message) {
+    if (!condition) throw new Error('内嵌数据校验失败：' + message);
+  }
+  function uint32(bytes, offset) {
+    return (bytes[offset] | bytes[offset + 1] << 8 | bytes[offset + 2] << 16 | bytes[offset + 3] << 24) >>> 0;
+  }
+  // The gzip checksum also protects the fallback on file:// browsers without
+  // Web Crypto. Where available, SHA-256 additionally checks the build digest.
+  function crc32(bytes) {
+    let crc = 0xffffffff;
+    for (const byte of bytes) {
+      crc ^= byte;
+      for (let bit = 0; bit < 8; bit++) crc = crc >>> 1 ^ (crc & 1 ? 0xedb88320 : 0);
+    }
+    return (crc ^ 0xffffffff) >>> 0;
+  }
+  async function decode(envelope, options) {
+    lastInfo = null;
+    requireThat(envelope && envelope.schema_version === 1 && envelope.encoding === 'gzip-base64', '封装版本或编码不受支持');
+    const size = envelope.raw_bytes, zippedSize = envelope.gzip_bytes, encoded = envelope.payload;
+    requireThat(Number.isInteger(size) && size > 0 && size < LIMIT, '原始字节数越界');
+    requireThat(Number.isInteger(zippedSize) && zippedSize >= 18 && zippedSize < LIMIT, '压缩字节数越界');
+    requireThat(typeof envelope.sha256 === 'string' && /^[a-f0-9]{64}$/.test(envelope.sha256), '缺少构建摘要');
+    requireThat(typeof encoded === 'string' && encoded.length === Math.ceil(zippedSize / 3) * 4 && /^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(encoded), 'Base64 格式不正确');
+    let binary;
+    try { binary = atob(encoded); } catch (_) { throw new Error('内嵌数据校验失败：无法读取 Base64'); }
+    requireThat(binary.length === zippedSize && btoa(binary) === encoded, 'Base64 长度或规范形式不一致');
+    const compressed = Uint8Array.from(binary, function (char) { return char.charCodeAt(0); });
+    requireThat(compressed[0] === 31 && compressed[1] === 139 && compressed[2] === 8 && compressed[3] === 0, '不是本文件支持的 gzip 数据');
+    requireThat(uint32(compressed, compressed.length - 4) === size, 'gzip 原始长度不一致');
+    const output = new Uint8Array(size);
+    let position = 0;
+    const append = function (chunk) {
+      requireThat(chunk instanceof Uint8Array && position + chunk.length <= size, '解压结果超出声明长度');
+      output.set(chunk, position); position += chunk.length;
+    };
+    const native = !(options && options.forceFallback) && typeof root.DecompressionStream === 'function';
+    if (native) {
+      const stream = new Blob([compressed]).stream().pipeThrough(new root.DecompressionStream('gzip'));
+      const reader = stream.getReader();
+      try {
+        while (true) {
+          const chunk = await reader.read();
+          if (chunk.done) break;
+          append(chunk.value);
+        }
+      } catch (error) {
+        await reader.cancel().catch(function () {});
+        throw new Error('内嵌 gzip 数据无法解压：' + error.message);
+      } finally { reader.releaseLock(); }
+    } else {
+      requireThat(root.pako && typeof root.pako.Inflate === 'function', '内置解压器不可用');
+      const inflater = new root.pako.Inflate({ windowBits: 31, chunkSize: 32768 });
+      inflater.onData = append;
+      inflater.push(compressed, true);
+      requireThat(!inflater.err && inflater.ended, 'gzip 回退解压失败：' + (inflater.msg || '数据不完整'));
+      requireThat(inflater.strm.avail_in === 0, 'gzip 结尾有多余数据');
+    }
+    requireThat(position === size, '解压字节数与声明不符');
+    requireThat(crc32(output) === uint32(compressed, compressed.length - 8), 'gzip CRC 校验不符');
+    let shaVerified = false;
+    if (root.crypto && root.crypto.subtle) {
+      const digest = new Uint8Array(await root.crypto.subtle.digest('SHA-256', output));
+      const actual = Array.from(digest, function (byte) { return byte.toString(16).padStart(2, '0'); }).join('');
+      requireThat(actual === envelope.sha256, 'SHA-256 构建摘要不一致');
+      shaVerified = true;
+    }
+    let catalog;
+    try { catalog = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(output)); }
+    catch (_) { throw new Error('内嵌数据校验失败：不是完整的 UTF-8 案例 JSON'); }
+    requireThat(catalog && Array.isArray(catalog.cases) && catalog.cases.length > 0, '案例目录为空');
+    const ids = new Set();
+    for (const item of catalog.cases) {
+      requireThat(item && typeof item.id === 'string' && item.id && !ids.has(item.id) && typeof item.title === 'string', '案例标识重复或缺失');
+      requireThat(item.kind === 'linkage' ? !!item.model : item.kind === 'cam' && !!item.config, '案例模型缺失');
+      ids.add(item.id);
+    }
+    lastInfo = Object.freeze({ decoder: native ? 'native-gzip' : 'pako-gzip', rawBytes: size,
+      gzipBytes: zippedSize, base64Bytes: encoded.length, sha256Verified: shaVerified, crc32Verified: true });
+    return catalog;
+  }
+  root.ReviewData = Object.freeze({ decode: decode, getInfo: function () { return lastInfo; } });
+})(typeof globalThis !== 'undefined' ? globalThis : window);
+</script>
+<script>/* Joint-derived planar forward constructions. Mirrors scripts/linkage.py.
+ * No mechanism-name branches, pose interpolation, or external dependencies.
+ */
+(function (root, factory) {
+  "use strict";
+  var api = factory();
+  if (typeof module === "object" && module.exports) module.exports = api;
+  if (root) root.LinkageSolver = api;
+})(typeof globalThis !== "undefined" ? globalThis : this, function () {
+  "use strict";
+
+  class GeometryError extends Error {
+    constructor(code, message) {
+      super(code + ": " + message);
+      this.name = "GeometryError";
+      this.code = code;
+    }
+  }
+
+  const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  const add = (a, b) => [a[0] + b[0], a[1] + b[1]];
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1]];
+  const mul = (a, t) => [a[0] * t, a[1] * t];
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1];
+  const norm = a => Math.hypot(a[0], a[1]);
+  const perp = a => [-a[1], a[0]];
+  const finiteVector = a => Array.isArray(a) && a.length === 2 && a.every(Number.isFinite);
+  const value = (o, k, fallback) => own(o, k) ? o[k] : fallback;
+
+  function unit(v) {
+    const n = norm(v);
+    if (!Number.isFinite(n) || n <= 1e-12) {
+      throw new GeometryError("singular", "zero or invalid direction");
+    }
+    return mul(v, 1 / n);
+  }
+
+  function rotation(t) {
+    const c = Math.cos(t), s = Math.sin(t);
+    return [[c, -s], [s, c]];
+  }
+
+  function transform(matrix, point) {
+    return [dot(matrix[0], point), dot(matrix[1], point)];
+  }
+
+  function branchValue(branch) {
+    if (branch !== -1 && branch !== 1) {
+      throw new GeometryError("branch_required", "choose +1 or -1 from initial assembly");
+    }
+    return branch;
+  }
+
+  function circles(p, q, r, s, branch, tol = 1e-10) {
+    const b = branchValue(branch);
+    if (r <= 0 || s <= 0) throw new GeometryError("invalid_model", "radii must be positive");
+    const delta = sub(q, p), d = norm(delta);
+    if (d <= tol) throw new GeometryError("singular", "coincident circle centers");
+    if (d > r + s + tol || d < Math.abs(r - s) - tol) {
+      throw new GeometryError("unreachable", "circle pair does not intersect");
+    }
+    const u = mul(delta, 1 / d);
+    const a = (r * r - s * s + d * d) / (2 * d), h2 = r * r - a * a;
+    if (h2 <= tol * Math.max(r, s, 1)) {
+      throw new GeometryError("singular", "tangent or near-tangent circles; branch continuation needs analysis");
+    }
+    return add(add(p, mul(u, a)), mul(perp(u), b * Math.sqrt(h2)));
+  }
+
+  function circleLine(p, r, q, v, branch, tol = 1e-10) {
+    const b = branchValue(branch), axis = unit(v);
+    if (r <= 0) throw new GeometryError("invalid_model", "radius must be positive");
+    const foot = add(q, mul(axis, dot(sub(p, q), axis)));
+    const distance = norm(sub(p, foot));
+    if (distance > r + tol) throw new GeometryError("unreachable", "circle does not intersect guide");
+    const h2 = r * r - distance * distance;
+    if (h2 <= tol * Math.max(r, 1)) {
+      throw new GeometryError("singular", "tangent or near-tangent circle/guide");
+    }
+    return add(foot, mul(axis, b * Math.sqrt(h2)));
+  }
+
+  function frame(points, step) {
+    const u = unit(sub(points[step.known], points[step.origin]));
+    const u0 = unit(value(step, "known_local", [1, 0]));
+    const v = perp(u), v0 = perp(u0);
+    return [
+      [u[0] * u0[0] + v[0] * v0[0], u[0] * u0[1] + v[0] * v0[1]],
+      [u[1] * u0[0] + v[1] * v0[0], u[1] * u0[1] + v[1] * v0[1]]
+    ];
+  }
+
+  function solve(model, degrees) {
+    const points = Object.create(null);
+    for (const [name, coordinates] of Object.entries(model.fixed)) {
+      if (!finiteVector(coordinates)) {
+        throw new GeometryError("invalid_model", "fixed points must be finite 2-vectors");
+      }
+      points[name] = coordinates.slice();
+    }
+    const pending = model.plan.slice();
+    const dependencies = {
+      rotate: ["origin"], circles: ["p", "q"], rigid: ["origin", "known"],
+      circle_line: ["p"], project: ["p"]
+    };
+    while (pending.length) {
+      let progress = false;
+      for (const step of pending.slice()) {
+        const op = step.op, out = step.out;
+        if (own(points, out)) throw new GeometryError("invalid_model", "duplicate point " + out);
+        if (!own(dependencies, op)) throw new GeometryError("unsupported", "unknown primitive " + op);
+        if (dependencies[op].some(key => !own(points, step[key]))) continue;
+        let result;
+        if (op === "rotate") {
+          const radians = (degrees * value(step, "ratio", 1) + value(step, "phase_deg", 0)) * Math.PI / 180;
+          result = add(points[step.origin], transform(rotation(radians), step.local));
+        } else if (op === "circles") {
+          result = circles(points[step.p], points[step.q], step.r, step.s, step.branch);
+        } else if (op === "rigid") {
+          result = add(points[step.origin], transform(frame(points, step), step.target_local));
+        } else if (op === "circle_line") {
+          result = circleLine(points[step.p], step.r, step.q, step.v, step.branch);
+        } else {
+          const u = unit(step.v);
+          result = add(step.q, mul(u, dot(sub(points[step.p], step.q), u)));
+        }
+        if (!finiteVector(result)) throw new GeometryError("invalid_model", "nonfinite coordinate");
+        points[out] = result;
+        pending.splice(pending.indexOf(step), 1);
+        progress = true;
+      }
+      if (!progress) {
+        throw new GeometryError("unresolved_dependencies", "missing inputs or a closed group outside supported constructions");
+      }
+    }
+    return points;
+  }
+
+  function guideFrame(guide, points) {
+    if (own(guide, "origin_point")) {
+      return {
+        origin: points[guide.origin_point],
+        axis: unit(sub(points[guide.through_point], points[guide.origin_point]))
+      };
+    }
+    return {origin: guide.origin.slice(), axis: unit(guide.axis)};
+  }
+
+  function checkPose(model, points) {
+    const errors = [], margins = [];
+    for (const [a, b, length] of model.lengths || []) {
+      errors.push(Math.abs(norm(sub(points[a], points[b])) - length));
+    }
+    for (const step of model.plan) {
+      if (step.op === "circle_line") {
+        errors.push(Math.abs(dot(sub(points[step.out], step.q), perp(unit(step.v)))));
+        errors.push(Math.abs(norm(sub(points[step.out], points[step.p])) - step.r));
+      } else if (step.op === "circles") {
+        errors.push(Math.abs(norm(sub(points[step.out], points[step.p])) - step.r));
+        errors.push(Math.abs(norm(sub(points[step.out], points[step.q])) - step.s));
+      } else if (step.op === "rigid") {
+        const expected = add(points[step.origin], transform(frame(points, step), step.target_local));
+        errors.push(norm(sub(expected, points[step.out])));
+      }
+    }
+    for (const guide of model.guides || []) {
+      const f = guideFrame(guide, points), d = sub(points[guide.point], f.origin), t = dot(d, f.axis);
+      errors.push(Math.abs(dot(d, perp(f.axis))));
+      const half = guide.sleeve_length / 2;
+      const margin = Math.min(t - half - guide.lo, guide.hi - t - half);
+      const gap = (guide.hole_width - guide.rod_width) / 2;
+      if (margin < 0) throw new GeometryError("disengaged", guide.point + " exceeds finite guide by " + -margin);
+      if (gap <= 0) throw new GeometryError("interference", "sleeve hole must exceed rod width");
+      margins.push([margin, gap]);
+    }
+    return {maximumResidual: Math.max(0, ...errors), margins: margins};
+  }
+
+  return Object.freeze({GeometryError, solve, checkPose, guideFrame, circles, circleLine, rotation, unit});
+});
+</script>
+<script>/* Ideal translating knife-edge cam inversion, matching scripts/cam.py.
+ * All stroke laws are explicit data; no Python evaluation or network access.
+ */
+(function (root, factory) {
+  "use strict";
+  var api = factory(root && root.LinkageSolver);
+  if (typeof module === "object" && module.exports) module.exports = api;
+  if (root) root.CamSolver = api;
+})(typeof globalThis !== "undefined" ? globalThis : this, function (linkage) {
+  "use strict";
+
+  class ValueError extends Error {
+    constructor(message) { super(message); this.name = "ValueError"; }
+  }
+  const GeometryError = linkage ? linkage.GeometryError : class GeometryError extends Error {
+    constructor(code, message) {
+      super(code + ": " + message);
+      this.name = "GeometryError";
+      this.code = code;
+    }
+  };
+
+  function angleValue(angle) {
+    if (typeof angle !== "number" || !Number.isFinite(angle) || angle < 0 || angle > 360) {
+      throw new ValueError("theta_deg must be in [0,360]");
+    }
+    return angle;
+  }
+
+  function stroke(law, angle) {
+    const a = angleValue(angle);
+    if (!law || typeof law !== "object") throw new ValueError("stroke law is required");
+    if (law.type === "zero") return 0;
+    if (law.type === "jump-test") return a > 100 && a < 200 ? 10 : 0;
+    if (law.type === "harmonic") {
+      const lift = law.lift, rise = law.rise, high = law.high_dwell, fall = law.return, low = law.low_dwell;
+      if (typeof lift !== "number" || ![rise, high, fall, low].every(Number.isFinite) ||
+          rise <= 0 || fall <= 0 || high < 0 || low < 0 || Math.abs(rise + high + fall + low - 360) > 1e-9) {
+        throw new ValueError("harmonic phases must total 360 degrees with positive rise/return and nonnegative dwells");
+      }
+      if (a < rise) return lift / 2 * (1 - Math.cos(Math.PI * a / rise));
+      if (a < rise + high) return lift;
+      if (a < rise + high + fall) return lift / 2 * (1 + Math.cos(Math.PI * (a - rise - high) / fall));
+      return 0;
+    }
+    if (law.type === "sampled") {
+      const angles = law.angles, values = law.values;
+      if (!Array.isArray(angles) || !Array.isArray(values) || angles.length !== values.length || angles.length < 1 ||
+          !angles.every(Number.isFinite) || !values.every(v => typeof v === "number") ||
+          angles.some((v, i) => i > 0 && v <= angles[i - 1])) {
+        throw new ValueError("sampled angles must increase strictly and match numeric values");
+      }
+      // np.interp's default left/right values are the first/last sampled value.
+      if (a <= angles[0]) return values[0];
+      const last = angles.length - 1;
+      if (a >= angles[last]) return values[last];
+      let lo = 0, hi = last;
+      while (hi - lo > 1) {
+        const mid = (lo + hi) >>> 1;
+        if (angles[mid] <= a) lo = mid; else hi = mid;
+      }
+      if (a === angles[lo]) return values[lo];
+      return values[lo] + (a - angles[lo]) / (angles[hi] - angles[lo]) * (values[hi] - values[lo]);
+    }
+    throw new ValueError("unsupported stroke law " + law.type);
+  }
+
+  function parameters(config) {
+    if (!config || typeof config !== "object") throw new ValueError("cam configuration is required");
+    const radius = config.base_radius;
+    const offset = config.offset === undefined ? 0 : config.offset;
+    const direction = config.direction === undefined ? "clockwise" : config.direction;
+    if (!Number.isFinite(radius) || !Number.isFinite(offset) || radius <= Math.abs(offset)) {
+      throw new ValueError("finite base_radius > abs(offset) required");
+    }
+    if (direction !== "clockwise" && direction !== "counterclockwise") throw new ValueError("invalid direction");
+    return {radius, offset, sign: direction === "clockwise" ? -1 : 1,
+      zeroHeight: Math.sqrt((radius - offset) * (radius + offset))};
+  }
+
+  function pose(config, angle) {
+    const p = parameters(config), a = angleValue(angle), s = stroke(config.law, a);
+    if (!Number.isFinite(s) || s < 0) {
+      throw new GeometryError("invalid_stroke", "finite nonnegative stroke required at " + a + " degrees");
+    }
+    const beta = -p.sign * (a * Math.PI / 180), c = Math.cos(beta), sn = Math.sin(beta);
+    const tip = [p.offset, p.zeroHeight + s];
+    const foot = [c * p.offset, sn * p.offset], axis = [-sn, c];
+    return {
+      theta_deg: a, stroke: s, beta: beta, tip: tip,
+      profile: [c * tip[0] - sn * tip[1], sn * tip[0] + c * tip[1]],
+      foot: foot, axis: axis,
+      zero: [foot[0] + p.zeroHeight * axis[0], foot[1] + p.zeroHeight * axis[1]]
+    };
+  }
+
+  function profile(config, step = 0.5) {
+    if (!Number.isFinite(step) || step <= 0 || step > 360) throw new ValueError("profile step must be in (0,360]");
+    parameters(config);
+    const intervals = Math.ceil(360 / step), points = [];
+    for (let i = 0; i <= intervals; i++) points.push(pose(config, 360 * i / intervals).profile);
+    return points;
+  }
+
+  return Object.freeze({stroke, pose, profile, GeometryError, ValueError});
+});
+</script>
+<script>/* Pure XY mechanism drawing. Topology comes only from declared bodies/joints.
+ * Colored outlines are planar display geometry, not a collision envelope. */
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.PlanarRenderer = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+  const DRIVE = '#0071e3', STEEL = '#778491', JOINT = '#318667';
+  const PALETTE = ['#218579', '#ae763a', '#8170ac', '#5d8d63', '#ad6e60', '#527da0'];
+  const add = (a, b) => [a[0] + b[0], a[1] + b[1]];
+  const mul = (a, s) => [a[0] * s, a[1] * s];
+  function tint(hex, amount) {
+    const rgb = hex.match(/[a-f\d]{2}/gi).map(s => parseInt(s, 16));
+    return '#' + rgb.map(c => Math.round(c + (255 - c) * amount).toString(16).padStart(2, '0')).join('');
+  }
+  function circlePoints(p, r, count) {
+    return Array.from({length: count || 32}, (_, i) => {
+      const a = i * Math.PI * 2 / (count || 32);
+      return [p[0] + r * Math.cos(a), p[1] + r * Math.sin(a)];
+    });
+  }
+  function hull(points) {
+    const sorted = points.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const lo = [], hi = [];
+    sorted.forEach(p => { while (lo.length > 1 && cross(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); });
+    sorted.reverse().forEach(p => { while (hi.length > 1 && cross(hi[hi.length - 2], hi[hi.length - 1], p) <= 0) hi.pop(); hi.push(p); });
+    lo.pop(); hi.pop(); return lo.concat(hi);
+  }
+  function outline(points, width) { return hull(points.flatMap(p => circlePoints(p, width / 2, 24))); }
+  function rect(c, u, half, low, high) {
+    const n = [-u[1], u[0]];
+    return [[-half, low], [half, low], [half, high], [-half, high]].map(p => add(c, add(mul(u, p[0]), mul(n, p[1]))));
+  }
+  function makeView(canvas, bounds, options) {
+    const box = canvas.getBoundingClientRect(), ratio = Math.min(globalThis.devicePixelRatio || 1, 3);
+    const width = Math.max(1, box.width), height = Math.max(1, box.height);
+    if (canvas.width !== Math.round(width * ratio) || canvas.height !== Math.round(height * ratio)) {
+      canvas.width = Math.round(width * ratio); canvas.height = Math.round(height * ratio);
+    }
+    const ctx = canvas.getContext('2d'); ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    ctx.clearRect(0, 0, width, height); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, width, height);
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    ctx.font = '16px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif';
+    const scale = Math.max(.001, Math.min((width - (document.body.classList.contains("maximized") ? 44 : 76)) / Math.max(20, bounds.max[0] - bounds.min[0]),
+      (height - (document.body.classList.contains("maximized") ? 86 : 106)) / Math.max(20, bounds.max[1] - bounds.min[1])) * (options.zoom || 1));
+    const center = mul(add(bounds.min, bounds.max), .5), pan = options.pan || [0, 0];
+    const ox = width / 2 + pan[0], oy = height / 2 + 8 + pan[1];
+    const view = {ctx, width, height, scale,
+      to(p) { return [ox + (p[0] - center[0]) * scale, oy - (p[1] - center[1]) * scale]; },
+      from(x, y) { return [center[0] + (x - ox) / scale, center[1] - (y - oy) / scale]; }
+    };
+    if (options.grid) grid(view);
+    return view;
+  }
+  function screenPath(ctx, points, close) {
+    ctx.beginPath(); points.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
+    if (close) ctx.closePath();
+  }
+  function stroke(view, points, color, width, dash) {
+    if (!points.length) return;
+    const ctx = view.ctx; screenPath(ctx, points.map(view.to), false);
+    ctx.strokeStyle = color; ctx.lineWidth = width || 1; ctx.setLineDash(dash || []); ctx.stroke(); ctx.setLineDash([]);
+  }
+  function fill(view, points, color, edge, width) {
+    const ctx = view.ctx; screenPath(ctx, points.map(view.to), true);
+    ctx.fillStyle = color; ctx.fill();
+    if (edge) { ctx.strokeStyle = edge; ctx.lineWidth = width || 1.5; ctx.stroke(); }
+  }
+  function arrow(view, a, b, color, width) {
+    const p = view.to(a), q = view.to(b), ctx = view.ctx, v = [q[0] - p[0], q[1] - p[1]], len = Math.hypot(...v);
+    if (len < 1) return;
+    const u = v.map(x => x / len), n = [-u[1], u[0]], h = Math.min(6, len * .28);
+    screenPath(ctx, [p, q], false); ctx.lineWidth = width || 1.3; ctx.strokeStyle = color; ctx.stroke();
+    screenPath(ctx, [[q[0] - u[0] * h + n[0] * h * .5, q[1] - u[1] * h + n[1] * h * .5], q,
+      [q[0] - u[0] * h - n[0] * h * .5, q[1] - u[1] * h - n[1] * h * .5]], false); ctx.stroke();
+  }
+  function ground(view, p, size) {
+    const r = Math.max(size, 10 / view.scale);
+    fill(view, [p, add(p, [-r * .8, -r * 1.25]), add(p, [r * .8, -r * 1.25])], '#f0f0f3', STEEL, 1.5);
+    const a = add(p, [-r, -r * 1.42]), b = add(p, [r, -r * 1.42]);
+    stroke(view, [a, b], STEEL, 1.5);
+    for (let i = 0; i < 5; i++) {
+      const q = add(a, [i * r * .45, 0]); stroke(view, [q, add(q, [-r * .3, -r * .3])], '#9da6af', 1);
+    }
+  }
+  function pin(view, p, radius) {
+    const q = view.to(p), ctx = view.ctx, r = Math.max(3.8, radius * view.scale);
+    ctx.beginPath(); ctx.arc(q[0], q[1], r, 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill();
+    ctx.strokeStyle = '#425260'; ctx.lineWidth = 1.6; ctx.stroke();
+    ctx.beginPath(); ctx.arc(q[0], q[1], Math.max(1.3, r * .28), 0, Math.PI * 2); ctx.fillStyle = '#425260'; ctx.fill();
+  }
+  function revolute(view, p, radius) {
+    const r = Math.max(radius, 10 / view.scale), arc = [];
+    for (let i = 0; i <= 24; i++) { const t = -.18 + i * Math.PI * 1.58 / 24; arc.push(add(p, [r * Math.cos(t), r * Math.sin(t)])); }
+    stroke(view, arc, JOINT, 1.1); arrow(view, arc[arc.length - 3], arc[arc.length - 1], JOINT, 1.1);
+  }
+  function prismatic(view, c, u, half, across) {
+    const n = [-u[1], u[0]], o = add(c, mul(n, -across - Math.max(4, 7 / view.scale)));
+    const a = add(o, mul(u, -half)), b = add(o, mul(u, half));
+    arrow(view, a, b, JOINT, 1.3); arrow(view, b, a, JOINT, 1.3);
+  }
+  function rail(view, g, frame) {
+    const a = add(frame.origin, mul(frame.axis, g.lo)), b = add(frame.origin, mul(frame.axis, g.hi));
+    const w = g.rod_width || 8, n = [-frame.axis[1], frame.axis[0]];
+    fill(view, rect(mul(add(a, b), .5), frame.axis, (g.hi - g.lo) / 2, -w / 2, w / 2), '#edf0f3', STEEL);
+    [a, b].forEach(p => {
+      stroke(view, [add(p, mul(n, -w)), add(p, mul(n, w))], STEEL, 1.4);
+      for (let i = -1; i <= 1; i++) {
+        const q = add(p, mul(n, i * w * .6));
+        stroke(view, [q, add(q, add(mul(n, -w * .25), mul(frame.axis, -w * .45)))], '#9da6af', 1);
+      }
+    });
+  }
+  function sleeve(view, g, frame, center) {
+    const half = g.sleeve_length / 2, hole = g.hole_width / 2, wall = 3;
+    // Two sidewalls leave the complete axial channel visibly open. The center
+    // pin denotes the separate rod-to-slider R joint, never a fixed guide hole.
+    fill(view, rect(center, frame.axis, half, -hole - wall, -hole), '#dce3e9', '#687b8d');
+    fill(view, rect(center, frame.axis, half, hole, hole + wall), '#dce3e9', '#687b8d');
+  }
+  function assembly(item) {
+    const m = item.model, groups = (item.presentation || {}).rigid_groups || [];
+    const materials = new Set((item.presentation || {}).material_points || []);
+    const drivePairs = m.plan.filter(s => s.op === 'rotate').map(s => [s.origin, s.out]);
+    const bodies = groups.map((members, i) => ({id: 'rigid-' + i, members: members.slice(), rigid: true}));
+    (m.rods || []).forEach((edge, i) => {
+      if (!groups.some(group => edge.every(k => group.includes(k)))) bodies.push({id: 'rod-' + i, members: edge.slice(), rigid: false});
+    });
+    bodies.sort((a, b) => Number(!drivePairs.some(pair => pair.every(p => a.members.includes(p)))) - Number(!drivePairs.some(pair => pair.every(p => b.members.includes(p)))));
+    bodies.forEach((body, i) => {
+      body.drive = drivePairs.some(pair => pair.every(p => body.members.includes(p)));
+      body.color = body.drive ? DRIVE : PALETTE[(i - (bodies[0].drive ? 1 : 0) + PALETTE.length) % PALETTE.length];
+    });
+    const guides = (m.guides || []).map((g, i) => {
+      const host = g.origin_point ? bodies.find(b => b.members.includes(g.origin_point) && b.members.includes(g.through_point)) : null;
+      if (g.origin_point && !host) throw new Error('运动导轨必须属于已确认的刚体');
+      if (host && host.members.includes(g.point)) throw new Error('滑块中心不能固定到导杆刚体');
+      return {id: 'slider-' + i, model: g, host: host ? host.id : 'ground'};
+    });
+    const names = new Set([...Object.keys(m.fixed), ...m.plan.map(s => s.out)]);
+    const joints = [...names].filter(name => !materials.has(name)).map(name => ({
+      name, bodies: bodies.filter(b => b.members.includes(name)).map(b => b.id).concat(guides.filter(g => g.model.point === name).map(g => g.id)), fixed: name in m.fixed
+    })).filter(j => j.bodies.length > 0);
+    return {bodies, guides, joints, materials: [...materials]};
+  }
+  function grid(view) {
+    const low = view.from(0, view.height), high = view.from(view.width, 0);
+    const desired = 65 / view.scale, power = Math.pow(10, Math.floor(Math.log10(desired)));
+    const step = power * (desired / power < 2 ? 2 : desired / power < 5 ? 5 : 10);
+    for (let x = Math.ceil(low[0] / step) * step; x < high[0]; x += step) stroke(view, [[x, low[1]], [x, high[1]]], '#eaeef2', 1);
+    for (let y = Math.ceil(low[1] / step) * step; y < high[1]; y += step) stroke(view, [[low[0], y], [high[0], y]], '#eaeef2', 1);
+  }
+  function axes(view) {
+    const ctx = view.ctx, o = [24, view.height - 24];
+    ctx.font = '14px -apple-system,"Segoe UI",sans-serif';
+    ctx.strokeStyle = '#778491'; ctx.lineWidth = 1.3;
+    screenPath(ctx, [[o[0], o[1] - 25], o, [o[0] + 25, o[1]]], false); ctx.stroke();
+    ctx.fillStyle = '#65656d'; ctx.fillText('x', o[0] + 30, o[1] + 4); ctx.fillText('y', o[0] - 4, o[1] - 32);
+    const nominal = 60 / view.scale, magnitude = Math.pow(10, Math.floor(Math.log10(nominal)));
+    const unit = (nominal / magnitude >= 5 ? 5 : nominal / magnitude >= 2 ? 2 : 1) * magnitude, px = unit * view.scale;
+    const x = view.width - 23, y = view.height - 24;
+    screenPath(ctx, [[x - px, y - 3], [x - px, y], [x, y], [x, y - 3]], false); ctx.stroke();
+    ctx.textAlign = 'right'; ctx.fillText(unit.toLocaleString('zh-CN', {maximumFractionDigits: 4}) + ' mm', x, y - 9); ctx.textAlign = 'left';
+    ctx.font = '16px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif';
+  }
+  function drawLinkage(canvas, item, points, trace, options, plan) {
+    plan = plan || assembly(item);
+    const m = item.model, width = m.rod_width || 8, view = makeView(canvas, item.bounds, options);
+    plan.joints.filter(j => j.fixed).forEach(j => ground(view, points[j.name], width));
+    plan.guides.filter(g => g.host === 'ground').forEach(g => rail(view, g.model, options.guideFrame(g.model, points)));
+    if (options.trace) stroke(view, trace.map(p => [p.x, p.y]), '#b96d24', 1.6, [4, 4]);
+    // Keep the input visible at exactly collinear poses without changing XY.
+    plan.bodies.slice().sort((a, b) => Number(a.drive) - Number(b.drive)).forEach(body => {
+      fill(view, outline(body.members.map(name => points[name]), width), tint(body.color, .79), body.color, 1.8);
+    });
+    plan.guides.forEach(g => {
+      const frame = options.guideFrame(g.model, points), center = points[g.model.point];
+      sleeve(view, g.model, frame, center);
+      if (options.guides) stroke(view, [add(frame.origin, mul(frame.axis, g.model.lo)), add(frame.origin, mul(frame.axis, g.model.hi))], '#8094a5', 1, [8, 3, 2, 3]);
+      if (options.joints) prismatic(view, center, frame.axis, g.model.sleeve_length * .65, g.model.hole_width / 2 + 3);
+    });
+    plan.joints.forEach(j => {
+      pin(view, points[j.name], width * .27);
+      if (options.joints) revolute(view, points[j.name], width * .8);
+    });
+    plan.materials.forEach(name => {
+      const q = view.to(points[name]), ctx = view.ctx;
+      ctx.beginPath(); ctx.arc(q[0], q[1], 2.8, 0, Math.PI * 2); ctx.fillStyle = '#374655'; ctx.fill();
+    });
+    axes(view);
+    return {view, labels: points, plan};
+  }
+  function camAssembly(config, profile) {
+    const radial = profile.map(p => Math.hypot(p[0], p[1])), radius = Math.max(...radial), offset = config.offset;
+    const tipMin = Math.sqrt(Math.max(0, Math.min(...radial) ** 2 - offset ** 2));
+    const tipMax = Math.sqrt(Math.max(0, radius ** 2 - offset ** 2));
+    const low = tipMax + 14, high = low + 31, rodEnd = high - tipMin + 12;
+    return {radius, tipMin, tipMax, low, high, rodEnd, maxY: tipMax + rodEnd + 10};
+  }
+  function drawCam(canvas, item, pose, profile, angle, options) {
+    const c = item.config, model = options.camAssembly || camAssembly(c, profile), radius = model.radius, e = c.offset, y = pose.tip[1];
+    const bounds = {min: [-radius - 12, -radius - 9], max: [radius + 12, model.maxY]};
+    const view = makeView(canvas, bounds, options), cs = Math.cos(angle), sn = Math.sin(angle);
+    const world = profile.map(p => [cs * p[0] - sn * p[1], sn * p[0] + cs * p[1]]);
+    fill(view, world, '#e8f3ff', DRIVE, 1.8);
+    ground(view, [0, 0], 10);
+    if (options.guides) stroke(view, circlePoints([0, 0], c.base_radius, 120).concat([[c.base_radius, 0]]), '#7f9dbd', 1, [8, 3, 2, 3]);
+    stroke(view, [[Math.cos(angle) * c.base_radius * .23, Math.sin(angle) * c.base_radius * .23], [Math.cos(angle) * c.base_radius * .85, Math.sin(angle) * c.base_radius * .85]], DRIVE, 1.5);
+    pin(view, [0, 0], c.base_radius * .085);
+    const guide = {sleeve_length: model.high - model.low, hole_width: 8}, center = [e, (model.high + model.low) / 2];
+    // A pointed follower makes a higher-pair contact. No revolute/roller symbol
+    // is placed at P. Its full stroke remains engaged in the fixed guide.
+    fill(view, [[e, y], [e + 3, y + 8], [e + 3, y + model.rodEnd], [e - 3, y + model.rodEnd], [e - 3, y + 8]], '#edf0f3', STEEL, 1.5);
+    sleeve(view, guide, {axis: [0, 1]}, center);
+    [-1, 1].forEach(side => {
+      const x = e + side * 7;
+      for (let i = 0; i < 5; i++) stroke(view, [[x, model.low + 3 + i * 6], [x + side * 5, model.low + 7 + i * 6]], '#9da6af', 1);
+    });
+    if (options.joints) { revolute(view, [0, 0], c.base_radius * .23); prismatic(view, center, [0, 1], 19, 7); }
+    if (options.guides) {
+      stroke(view, [[e, -radius - 3], [e, model.maxY - 6]], '#8da0b1', 1, [8, 3, 2, 3]);
+      const zero = Math.sqrt((c.base_radius - e) * (c.base_radius + e));
+      stroke(view, [[e + 15, zero], [e + 15, y]], '#b96d24', 1.8);
+      [zero, y].forEach(v => stroke(view, [[e + 12, v], [e + 18, v]], '#b96d24', 1.2));
+    }
+    const q = view.to(pose.tip), ctx = view.ctx;
+    ctx.beginPath(); ctx.arc(q[0], q[1], 3.1, 0, Math.PI * 2); ctx.fillStyle = '#b96d24'; ctx.fill();
+    axes(view);
+    return {view, labels: {O: [0, 0], P: pose.tip}, plan: model};
+  }
+  return {assembly, camAssembly, drawLinkage, drawCam};
+});
+</script>
+<script>(async function () {
+  'use strict';
+  const envelope = JSON.parse(document.getElementById('review-data').textContent);
+  const catalog = await ReviewData.decode(envelope);
+  const $ = function (id) { return document.getElementById(id); };
+  const colors = { blue: '#0071e3', teal: '#218579', orange: '#b96d24', gray: '#778491', ink: '#273443', pale: '#e5eaf0' };
+  const state = { current: null, filtered: [], theta: 0, playing: false, speed: 1, point: '', component: 'y',
+    scene: null, zoom: 1, pan: [0, 0], curve: [], profile: [], points: null, camPose: null, lastTime: 0, accumulator: 0, drawCount: 0 };
+  const categoryNames = Array.from(new Set(catalog.cases.map(function (c) { return c.category; })));
+  const tests = catalog.test_report || { tests: [], passed: 0, total: 0 };
+  const fmt = function (v, digits) {
+    if (v === null || v === undefined || !Number.isFinite(v)) return '—';
+    const n = Math.abs(v) < 5e-10 ? 0 : v;
+    return n.toLocaleString('zh-CN', { minimumFractionDigits: digits === undefined ? 2 : digits, maximumFractionDigits: digits === undefined ? 2 : digits });
+  };
+  const sci = function (v) {
+    if (v === null || v === undefined || !Number.isFinite(v)) return '—';
+    return v === 0 ? '0' : Math.abs(v) < .001 ? v.toExponential(2) : fmt(v, 3);
+  };
+  const displayAngle = function () {
+    if (state.theta >= 0 && state.theta <= 360) return state.theta;
+    return ((state.theta % 360) + 360) % 360;
+  };
+  const pointAdd = function (a, b) { return [a[0] + b[0], a[1] + b[1]]; };
+  const pointScale = function (a, b) { return [a[0] * b, a[1] * b]; };
+  const showError = function (err) {
+    pause();
+    $('fatal').textContent = '当前计算已停止：' + (err.code ? err.code + ' · ' : '') + err.message;
+    $('fatal').hidden = false;
+  };
+  function option(select, value, label) {
+    const el = document.createElement('option'); el.value = value; el.textContent = label; select.appendChild(el);
+  }
+  function textList(element, rows) {
+    element.replaceChildren();
+    rows.forEach(function (text) { const li = document.createElement('li'); li.textContent = text; element.appendChild(li); });
+  }
+  function tableRow(tbody, values) {
+    const row = document.createElement('tr');
+    values.forEach(function (value) { const td = document.createElement('td'); td.textContent = value; row.appendChild(td); });
+    tbody.appendChild(row); return row;
+  }
+  function setPanel(name) {
+    const audit = name === 'audit';
+    $('explore-panel').hidden = audit; $('audit-panel').hidden = !audit;
+    $('tab-audit').setAttribute('aria-pressed', String(audit));
+    $('tab-explore').setAttribute('aria-pressed', String(!audit));
+    if (audit) pause(); else {window.scrollTo(0,0);requestAnimationFrame(render);}
+  }
+  function filterCases(preferred) {
+    const cat = $('category-select').value, query = $('case-search').value.trim().toLowerCase();
+    state.filtered = catalog.cases.filter(function (c) {
+      if (cat ? c.category !== cat : !c.primary) return false;
+      return !query || [c.id, c.title, c.description, c.category].join(' ').toLowerCase().includes(query);
+    });
+    $('case-select').replaceChildren();
+    state.filtered.forEach(function (c) { option($('case-select'), c.id, c.title); });
+    const empty = state.filtered.length === 0;
+    $('empty').hidden = !empty; $('case-body').hidden = empty;
+    $('case-prev').disabled = empty; $('case-next').disabled = empty; $('case-select').disabled = empty;
+    if (empty) { pause(); return; }
+    const id = state.filtered.some(function (c) { return c.id === preferred; }) ? preferred : state.filtered[0].id;
+    selectCase(id, false);
+  }
+  function selectCase(id, reveal) {
+    const item = catalog.cases.find(function (c) { return c.id === id; });
+    if (!item) throw new Error('未知案例：' + id);
+    if (reveal !== false && !state.filtered.some(function (c) { return c.id === id; })) {
+      $('category-select').value = item.primary ? '' : item.category;
+      $('case-search').value = '';
+      filterCases(id); setPanel('explore'); return;
+    }
+    pause(); state.current = item; state.theta = 0; state.point = item.default_point;
+    state.component = item.default_component || (item.kind === 'cam' ? 's' : 'y');
+    state.zoom = 1; state.pan = [0, 0]; state.profile = [];
+    $('fatal').hidden = true; $('case-select').value = item.id;
+    $('case-category').textContent = item.category; $('case-id').textContent = item.id;
+    $('case-title').textContent = item.title; $('case-description').textContent = item.description;
+    $('case-count').textContent = (state.filtered.findIndex(function (c) { return c.id === id; }) + 1) + ' / ' + state.filtered.length;
+    $('case-prev').disabled = state.filtered.length < 2; $('case-next').disabled = state.filtered.length < 2;
+    $('case-warning').hidden = item.primary;
+    $('case-warning').textContent = item.playable === false ?
+      '不连续行程反例：100° 和 200° 附近发生跳变。几何采样通过不代表连续运动；自动播放已关闭，可拖动角度检查两侧位置。' :
+      '边界验证样例，用于检查同一算法在零行程或离散数据输入时的行为，不计入主要机构示例。';
+    $('play').disabled = item.playable === false; $('reset').disabled = false;
+    const isCam = item.kind === 'cam';
+    $('brief').textContent = item.description;
+    $('toggle-inverse').hidden = !isCam;
+    if (!isCam) toggle('inverse',false);
+    state.scene = isCam ? null : PlanarRenderer.assembly(item);
+    $('canvas-grid').classList.toggle('cam-mode', isCam); $('inverse-wrap').hidden = !isCam;
+    $('motion-heading').textContent = isCam ? '凸轮与从动件' : '构件与运动副';
+    $('motion-caption').textContent = '平面机构 · ' + (isCam ? (item.config.direction === 'clockwise' ? '顺时针' : '逆时针') : '实时求解');
+    $('legend').replaceChildren();
+    const legend = isCam ? [
+      ['#0071e3', '凸轮'], ['#778491', '尖顶从动件 / 导向'], ['#318667', 'R 转动 · P 移动'], ['#b96d24', '接触点 / 行程']
+    ] : [['#778491', '机架 / 导轨']].concat(state.scene.bodies.map(function (body) {
+      return [body.color, body.members.join('') + (body.drive ? ' · 输入' : body.rigid ? ' · 刚体' : '')];
+    })).concat(state.scene.guides.length ? [['#a9b8c9', '独立滑块 / 套筒']] : []).concat([['#318667', 'R 转动 · P 移动'], ['#b96d24', '观察点']]);
+    legend.forEach(function (entry) {
+      const node = document.createElement('span'), swatch = document.createElement('i');
+      swatch.className = 'swatch'; swatch.style.background = entry[0];
+      node.append(swatch, document.createTextNode(entry[1])); $('legend').appendChild(node);
+    });
+    $('point-select').replaceChildren(); $('component-select').replaceChildren();
+    if (isCam) {
+      option($('point-select'), 'tip', '尖顶接触点');
+      option($('component-select'), 's', '行程 s');
+      option($('component-select'), 'y', '尖顶 y 坐标');
+      option($('component-select'), 'x', '尖顶 x 坐标');
+      state.point = 'tip'; state.profile = CamSolver.profile(item.config, .1);
+      state.scene = PlanarRenderer.camAssembly(item.config, state.profile);
+    } else {
+      const p = LinkageSolver.solve(item.model, 0);
+      const materials = new Set((item.presentation || {}).material_points || []);
+      Object.keys(p).forEach(function (key) { option($('point-select'), key, key + (key in item.model.fixed ? ' · 固定点' : materials.has(key) ? ' · 材料点' : ' · 运动铰点')); });
+      option($('component-select'), 'x', 'x 坐标'); option($('component-select'), 'y', 'y 坐标');
+      if (!(state.point in p)) state.point = item.model.plan[item.model.plan.length - 1].out;
+    }
+    $('point-select').value = state.point; $('component-select').value = state.component;
+    $('metric-x-label').textContent = isCam ? '行程 s / mm' : 'x / mm';
+    $('metric-y-label').textContent = 'y / mm';
+    textList($('focus-list'), item.focus || []);
+    const steps = isCam ? [
+      '由基圆半径和有符号偏距求导杆零位长度。',
+      '在实际导杆上量取当前行程，得到尖顶位置。',
+      '沿输入转向的反方向旋转整条导杆，求凸轮坐标系中的轮廓点。',
+      '逐点构造轮廓，分别检查 0° 和 360° 端点；同步观察行程曲线。'
+    ] : item.model.plan.map(function (s) {
+      if (s.op === 'rotate') return '绕固定点 ' + s.origin + ' 旋转，定位输入点 ' + s.out + '。';
+      if (s.op === 'circles') return '以 ' + s.p + '、' + s.q + ' 为圆心求交，在已确认分支上定位 ' + s.out + '。';
+      if (s.op === 'rigid') return '由 ' + s.origin + ' → ' + s.known + ' 的方向恢复局部坐标，定位同一刚体上的 ' + s.out + ' 点。';
+      if (s.op === 'circle_line') return '以 ' + s.p + ' 为圆心，与实际直线导轨求交，定位滑块 ' + s.out + '。';
+      return '按已声明的正交投影关系定位辅助点 ' + s.out + '。';
+    });
+    textList($('step-list'), steps);
+    populateParameters(item); populateEvidence(item); buildCurve();
+    try { history.replaceState(null, '', '#' + encodeURIComponent(id)); } catch (_) {}
+    render();
+  }
+  function populateParameters(item) {
+    const body = $('parameter-table'); body.replaceChildren();
+    if (item.kind === 'linkage') {
+      (item.model.lengths || []).forEach(function (v) { tableRow(body, [v[0] + '–' + v[1], fmt(v[2], 3) + ' mm']); });
+      (item.model.guides || []).forEach(function (g) {
+        tableRow(body, ['滑块 ' + g.point, '轴向范围 [' + fmt(g.lo, 1) + ', ' + fmt(g.hi, 1) + '] mm；套筒长 ' + fmt(g.sleeve_length, 1) + ' mm']);
+      });
+      tableRow(body, ['运动杆宽', fmt(item.model.rod_width || 8, 1) + ' mm']);
+      const display = item.presentation || {};
+      (display.rigid_groups || []).forEach(function (group, index) { tableRow(body, ['刚体点组 ' + (index + 1), group.join('、')]); });
+      if ((display.material_points || []).length) tableRow(body, ['非铰接材料点', display.material_points.join('、')]);
+    } else {
+      const c = item.config, law = c.law;
+      tableRow(body, ['基圆半径 r₀', fmt(c.base_radius, 1) + ' mm']);
+      tableRow(body, ['有符号偏距 e', fmt(c.offset, 1) + ' mm']);
+      tableRow(body, ['转向', c.direction === 'clockwise' ? '顺时针' : '逆时针']);
+      if (law.type === 'harmonic') {
+        tableRow(body, ['升程', fmt(law.lift, 1) + ' mm']);
+        tableRow(body, ['推 / 远休 / 回 / 近休', [law.rise, law.high_dwell, law.return, law.low_dwell].join('° / ') + '°']);
+      } else tableRow(body, ['行程类型', law.type === 'zero' ? '零行程' : law.type === 'sampled' ? '721 点线性插值' : '不连续跳变反例']);
+    }
+    $('dimension-note').textContent = item.dimension_note || '本例使用声明的示例尺寸；没有从图片恢复真实加工尺寸。';
+    $('source-note').textContent = '案例来源：' + item.source;
+  }
+  function populateEvidence(item) {
+    const r = item.report;
+    $('sample-count').textContent = (r.sample_count || r.samples || 0).toLocaleString('zh-CN') + ' 个';
+    $('max-residual').textContent = sci(r.maximum_residual === undefined ? r.maximum_constraint_error : r.maximum_residual) + ' mm';
+    $('closure-error').textContent = sci(r.closure_error) + ' mm';
+    const margin = r.minimum_sampled_axial_margin;
+    $('margin-row').hidden = margin === null || margin === undefined;
+    $('guide-margin').textContent = fmt(margin, 3) + ' mm';
+    $('live-row').hidden = item.kind === 'cam';
+    $('case-proof-badge').classList.toggle('review', item.playable === false);
+    $('case-proof-badge').textContent = item.playable === false ? '几何采样通过 · 连续性不成立' : item.continuous_proof ? '采样通过 · 附连续区间证明' : '0.1° 采样通过';
+    $('scope-note').textContent = item.continuous_proof ?
+      '本例另有 3,600 个闭区间的连续可达性与有限导轨接合证明。该结论只适用于这里的拓扑、分支和尺寸。' :
+      item.kind === 'cam' ? '核验理想尖顶的规定接触几何；未由此证明连续平稳、力封闭、无干涉或可加工。' :
+      '这里的结论是整周采样运动学与已声明的导轨接合检查；连续可达性需要另行证明。';
+  }
+  function buildCurve() {
+    const item = state.current;
+    state.curve = [];
+    for (let a = 0; a <= 360; a++) {
+      if (item.kind === 'cam') {
+        const p = CamSolver.pose(item.config, a);
+        state.curve.push({ theta: a, x: p.tip[0], y: p.tip[1], value: state.component === 's' ? p.stroke : p.tip[state.component === 'x' ? 0 : 1] });
+      } else {
+        const p = LinkageSolver.solve(item.model, a)[state.point];
+        state.curve.push({ theta: a, x: p[0], y: p[1], value: p[state.component === 'x' ? 0 : 1] });
+      }
+    }
+    const vals = state.curve.map(function (p) { return p.value; });
+    const lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+    $('curve-summary').textContent = '全周期范围 ' + fmt(lo) + ' ～ ' + fmt(hi) + ' mm · 极差 ' + fmt(hi - lo) + ' mm。点击曲线可定位输入角。';
+  }
+  function prepareCanvas(canvas) {
+    const box = canvas.getBoundingClientRect(), ratio = Math.min(window.devicePixelRatio || 1, 3);
+    const width = Math.max(1, box.width), height = Math.max(1, box.height);
+    if (canvas.width !== Math.round(width * ratio) || canvas.height !== Math.round(height * ratio)) {
+      canvas.width = Math.round(width * ratio); canvas.height = Math.round(height * ratio);
+    }
+    const ctx = canvas.getContext('2d'); ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    ctx.clearRect(0, 0, width, height); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, width, height);
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.font = '16px -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif';
+    return { ctx: ctx, width: width, height: height };
+  }
+  function viewport(canvas, bounds, independent) {
+    const view = prepareCanvas(canvas), lo = bounds.min, hi = bounds.max;
+    const dx = Math.max(20, hi[0] - lo[0]), dy = Math.max(20, hi[1] - lo[1]);
+    const scale = Math.min((view.width - 84) / dx, (view.height - 90) / dy) * (independent ? 1 : state.zoom);
+    const cx = (lo[0] + hi[0]) / 2, cy = (lo[1] + hi[1]) / 2;
+    const ox = view.width / 2 + (independent ? 0 : state.pan[0]), oy = view.height / 2 + 8 + (independent ? 0 : state.pan[1]);
+    view.scale = Math.max(.001, scale);
+    view.to = function (p) { return [ox + (p[0] - cx) * view.scale, oy - (p[1] - cy) * view.scale]; };
+    view.from = function (x, y) { return [cx + (x - ox) / view.scale, cy - (y - oy) / view.scale]; };
+    return view;
+  }
+  function line(view, a, b, color, width, dash) {
+    const ctx = view.ctx, p = view.to(a), q = view.to(b);
+    ctx.beginPath(); ctx.setLineDash(dash || []); ctx.strokeStyle = color; ctx.lineWidth = width || 1.5;
+    ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); ctx.setLineDash([]);
+  }
+  function path(view, points, color, width, fill, close, dash) {
+    if (!points.length) return;
+    const ctx = view.ctx; ctx.beginPath(); ctx.setLineDash(dash || []);
+    points.forEach(function (p, i) { const q = view.to(p); if (i) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); });
+    if (close) ctx.closePath();
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (color) { ctx.strokeStyle = color; ctx.lineWidth = width || 1.5; ctx.stroke(); }
+    ctx.setLineDash([]);
+  }
+  function circle(view, p, radius, color, width, fill, dash) {
+    const ctx = view.ctx, q = view.to(p); ctx.beginPath(); ctx.setLineDash(dash || []);
+    ctx.arc(q[0], q[1], radius * view.scale, 0, Math.PI * 2);
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (color) { ctx.strokeStyle = color; ctx.lineWidth = width || 1.5; ctx.stroke(); }
+    ctx.setLineDash([]);
+  }
+  function dot(view, p, color, radius) {
+    const q = view.to(p), ctx = view.ctx; ctx.beginPath(); ctx.arc(q[0], q[1], radius || 4, 0, Math.PI * 2);
+    ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = color || colors.ink; ctx.stroke();
+  }
+  function grid(view) {
+    if (!$('show-grid').checked) return;
+    const a = view.from(0, view.height), b = view.from(view.width, 0);
+    const desired = 65 / view.scale, power = Math.pow(10, Math.floor(Math.log10(desired)));
+    const factor = desired / power, step = (factor < 2 ? 2 : factor < 5 ? 5 : 10) * power;
+    for (let x = Math.ceil(a[0] / step) * step; x < b[0]; x += step) line(view, [x, a[1]], [x, b[1]], Math.abs(x) < 1e-9 ? '#d0d9e3' : '#edf0f4', 1);
+    for (let y = Math.ceil(a[1] / step) * step; y < b[1]; y += step) line(view, [a[0], y], [b[0], y], Math.abs(y) < 1e-9 ? '#d0d9e3' : '#edf0f4', 1);
+  }
+  function pointLabels(view, points) {
+    if (!$('show-labels').checked) return;
+    const ctx = view.ctx, boxes = [], candidates = [[11, -12], [11, 23], [-24, -12], [-24, 23], [0, -27], [0, 40]];
+    const coords = Object.values(points).map(view.to);
+    Object.keys(points).forEach(function (name) {
+      const q = view.to(points[name]), width = ctx.measureText(name).width;
+      let best = null, bestScore = Infinity;
+      candidates.forEach(function (offset) {
+        const x = Math.max(8, Math.min(view.width - width - 8, q[0] + offset[0]));
+        const y = Math.max(56, Math.min(view.height - 12, q[1] + offset[1]));
+        const rect = [x - 3, y - 16, x + width + 3, y + 3];
+        let score = 0;
+        boxes.forEach(function (r) { if (rect[0] < r[2] && rect[2] > r[0] && rect[1] < r[3] && rect[3] > r[1]) score += 100; });
+        coords.forEach(function (r) { if (r[0] > rect[0] - 4 && r[0] < rect[2] + 4 && r[1] > rect[1] - 4 && r[1] < rect[3] + 4) score += 20; });
+        score += Math.abs(offset[0]) * .01 + Math.abs(offset[1]) * .01;
+        if (score < bestScore) { bestScore = score; best = [x, y, rect]; }
+      });
+      boxes.push(best[2]); ctx.strokeStyle = 'rgba(255,255,255,.94)'; ctx.lineWidth = 5; ctx.strokeText(name, best[0], best[1]);
+      ctx.fillStyle = name === state.point ? colors.orange : colors.ink; ctx.fillText(name, best[0], best[1]);
+    });
+  }
+  function sceneOptions() {
+    return {zoom: state.zoom, pan: state.pan, point: state.point,
+      trace: $('show-trace').checked, guides: $('show-guides').checked,
+      grid: $('show-grid').checked, joints: $('show-joints').checked,
+      guideFrame: LinkageSolver.guideFrame, camAssembly: state.current.kind === 'cam' ? state.scene : null};
+  }
+  function drawLinkage() {
+    const result = PlanarRenderer.drawLinkage($('motion-canvas'), state.current, state.points, state.curve, sceneOptions(), state.scene);
+    const point = result.labels[state.point];
+    if (point) {
+      const q = result.view.to(point), ctx = result.view.ctx;
+      ctx.beginPath(); ctx.arc(q[0], q[1], 10, 0, Math.PI * 2); ctx.lineWidth = 1.5; ctx.strokeStyle = '#bf873c'; ctx.stroke();
+      ctx.beginPath(); ctx.arc(q[0], q[1], 2.8, 0, Math.PI * 2); ctx.fillStyle = '#bf873c'; ctx.fill();
+    }
+    pointLabels(result.view, result.labels);
+  }
+  function drawCam() {
+    const item = state.current, c = item.config, pose = state.camPose;
+    const radius = Math.max.apply(null, state.profile.map(function (p) { return Math.hypot(p[0], p[1]); }));
+    const angle = (c.direction === 'clockwise' ? -1 : 1) * displayAngle() * Math.PI / 180;
+    if ($('motion-canvas').clientWidth) {
+    const result = PlanarRenderer.drawCam($('motion-canvas'), item, pose, state.profile, angle, sceneOptions());
+    pointLabels(result.view, result.labels);
+    }
+    if (!$('inverse-canvas').clientWidth) return;
+    const e = c.offset;
+    const inverse = viewport($('inverse-canvas'), { min: [-radius - 12, -radius - 12], max: [radius + 12, radius + 12] }, true);
+    grid(inverse);
+    path(inverse, state.profile, '#d8e0e7', 1.5, null, true);
+    circle(inverse, [0, 0], c.base_radius, '#90a2b0', 1.4, null, [6, 5]);
+    if (Math.abs(e) > 0 && $('show-guides').checked) circle(inverse, [0, 0], Math.abs(e), '#a5c9c3', 1.3, null, [3, 4]);
+    if ($('show-trace').checked) {
+      const count = Math.max(1, Math.floor(displayAngle() / .1) + 1);
+      const trail = state.profile.slice(0, count); trail.push(pose.profile);
+      path(inverse, trail, colors.blue, 2.4);
+    }
+    if ($('show-guides').checked) {
+      const length = radius * 1.24;
+      line(inverse, pointAdd(pose.foot, pointScale(pose.axis, -length)), pointAdd(pose.foot, pointScale(pose.axis, length)), '#8bb3c9', 1.5, [5, 4]);
+      line(inverse, [0, 0], pose.foot, '#7ca79f', 1.4, [3, 4]);
+      line(inverse, pose.foot, pose.zero, colors.teal, 2.6);
+      line(inverse, pose.zero, pose.profile, colors.orange, 3.6);
+      dot(inverse, pose.zero, colors.teal, 3.8);
+    }
+    dot(inverse, pose.profile, colors.orange, 4.7); dot(inverse, [0, 0], colors.ink, 3.7);
+    pointLabels(inverse, { O: [0, 0], Q: pose.profile });
+  }
+  function drawCurve() {
+    const view = prepareCanvas($('curve-canvas')), ctx = view.ctx;
+    const left = 48, right = 17, top = 19, bottom = 35;
+    const width = view.width - left - right, height = view.height - top - bottom;
+    const values = state.curve.map(function (r) { return r.value; });
+    let lo = Math.min.apply(null, values), hi = Math.max.apply(null, values);
+    const pad = Math.max((hi - lo) * .12, .5); lo -= pad; hi += pad;
+    const to = function (x, y) { return [left + x / 360 * width, top + (hi - y) / (hi - lo) * height]; };
+    ctx.font = '14px -apple-system,"Microsoft YaHei",sans-serif';
+    for (let k = 0; k <= 2; k++) {
+      const val = lo + (hi - lo) * k / 2, q = to(0, val);
+      ctx.strokeStyle = '#edf0f4'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(left, q[1]); ctx.lineTo(left + width, q[1]); ctx.stroke();
+      ctx.fillStyle = '#65656d'; ctx.textAlign = 'right'; ctx.fillText(fmt(val, Math.abs(hi - lo) < 5 ? 1 : 0), left - 7, q[1] + 5);
+    }
+    [0, 180, 360].forEach(function (a) { ctx.fillStyle = '#65656d'; ctx.textAlign = 'center'; ctx.fillText(a + '°', to(a, lo)[0], view.height - 10); });
+    ctx.textAlign = 'left'; ctx.strokeStyle = colors.teal; ctx.lineWidth = 2; ctx.beginPath();
+    state.curve.forEach(function (r, i) { const q = to(r.theta, r.value); if (i) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); }); ctx.stroke();
+    const a = displayAngle(), val = state.current.kind === 'cam' ? (state.component === 's' ? state.camPose.stroke : state.camPose.tip[state.component === 'x' ? 0 : 1]) : state.points[state.point][state.component === 'x' ? 0 : 1];
+    const q = to(a, val); ctx.strokeStyle = '#9bbfe6'; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(q[0], top); ctx.lineTo(q[0], top + height); ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath(); ctx.arc(q[0], q[1], 4.5, 0, Math.PI * 2); ctx.fillStyle = colors.blue; ctx.fill();
+  }
+  function render() {
+    if (!state.current || $('explore-panel').hidden || $('case-body').hidden) return;
+    try {
+      if (state.current.kind === 'linkage') {
+        state.points = LinkageSolver.solve(state.current.model, state.theta);
+        const result = LinkageSolver.checkPose(state.current.model, state.points);
+        if (result.maximumResidual > 1e-8) throw new Error('当前姿态约束残差超限');
+        $('live-residual').textContent = sci(result.maximumResidual) + ' mm';
+        $('metric-x').textContent = fmt(state.points[state.point][0]); $('metric-y').textContent = fmt(state.points[state.point][1]);
+        drawLinkage();
+      } else {
+        state.camPose = CamSolver.pose(state.current.config, displayAngle());
+        $('metric-x').textContent = fmt(state.camPose.stroke); $('metric-y').textContent = fmt(state.camPose.tip[1]);
+        drawCam();
+      }
+      $('angle-slider').value = displayAngle(); $('angle-value').textContent = displayAngle().toFixed(1) + '°';
+      if ($("curve-canvas").clientWidth) drawCurve(); state.drawCount++;
+    } catch (err) { showError(err); }
+  }
+  function setAngle(angle) { pause(); state.theta = Number(angle); render(); }
+  function pause() { state.playing = false; state.accumulator = 0; $('play').textContent = '开始运动'; $('play').setAttribute('aria-pressed', 'false'); }
+  function play() {
+    if (state.current.playable === false) return;
+    state.playing = true; state.lastTime = performance.now(); state.accumulator = 0;
+    $('play').textContent = '暂停'; $('play').setAttribute('aria-pressed', 'true');
+  }
+  function animate(timestamp) {
+    if (state.playing && !document.hidden) {
+      state.accumulator += Math.min(100, timestamp - state.lastTime) * state.speed;
+      state.lastTime = timestamp;
+      while (state.accumulator >= 20 && state.playing) {
+        state.theta += 1.2; state.accumulator -= 20; render();
+      }
+    }
+    requestAnimationFrame(animate);
+  }
+  function download(name, data, mime) {
+    const blob = new Blob([data], { type: mime || 'application/json;charset=utf-8' }), href = URL.createObjectURL(blob), link = document.createElement('a');
+    link.href = href; link.download = name; document.body.appendChild(link); link.click(); link.remove(); setTimeout(function () { URL.revokeObjectURL(href); }, 1000);
+  }
+  function populateAudit() {
+    $('stat-primary').textContent = catalog.counts.primary; $('stat-boundary').textContent = catalog.counts.diagnostics;
+    $('stat-tests').textContent = tests.total; $('audit-primary').textContent = catalog.counts.primary;
+    $('audit-tests').textContent = tests.passed + ' / ' + tests.total + ' 通过';
+    const laws = new Set(catalog.cases.filter(function (c) { return c.primary && c.kind === 'cam'; }).map(function (c) { return JSON.stringify(c.config.law); }));
+    $('coverage-summary').textContent = catalog.counts.linkages + ' 个连杆模型、' + laws.size + ' 套凸轮行程规律，共 ' + catalog.counts.cams + ' 个主要凸轮配置。方向或偏距变体分别展示，使用同一套反转算法。';
+    $('coverage-table').replaceChildren();
+    catalog.cases.filter(function (c) { return c.primary; }).forEach(function (c) {
+      const r = c.report, row = tableRow($('coverage-table'), [c.title, c.continuous_proof ? '采样 + 连续区间证明' : '0.1° 采样', sci(r.maximum_residual === undefined ? r.maximum_constraint_error : r.maximum_residual), '']);
+      const b = document.createElement('button'); b.textContent = '查看'; b.className = 'audit-switch soft'; b.addEventListener('click', function () { selectCase(c.id); setPanel('explore'); }); row.lastElementChild.appendChild(b);
+    });
+    $('test-summary').textContent = '本文件生成时实际执行 ' + tests.total + ' 项测试，' + tests.passed + ' 项通过。原有 21 项回归与新增浏览器坐标对照、交付边界检查分别列出。';
+    $('test-table').replaceChildren();
+    tests.tests.forEach(function (t) {
+      const row = tableRow($('test-table'), [t.title || t.id, '']), label = document.createElement('span'), name = document.createElement('span');
+      label.className = t.status === 'passed' ? 'status-pass' : 'status-fail'; label.textContent = t.status === 'passed' ? '通过' : t.status;
+      row.lastElementChild.appendChild(label); name.className = 'test-id'; name.textContent = t.id; row.firstElementChild.appendChild(name);
+    });
+    $('boundary-list').replaceChildren();
+    catalog.cases.filter(function (c) { return !c.primary; }).forEach(function (c) {
+      const box = document.createElement('div'); box.className = 'boundary-item';
+      const h = document.createElement('h3'), p = document.createElement('p'), b = document.createElement('button');
+      h.textContent = c.title; p.textContent = c.description; b.textContent = c.playable === false ? '检查跳变位置' : '查看边界样例'; b.className = 'soft';
+      b.addEventListener('click', function () { selectCase(c.id); setPanel('explore'); if (c.playable === false) setAngle(100); });
+      box.append(h, p, b); $('boundary-list').appendChild(box);
+    });
+    const prov = catalog.provenance || {};
+    const packed = ReviewData.getInfo();
+    $('compression-summary').textContent = '原始案例数据 ' + packed.rawBytes.toLocaleString('zh-CN') + ' 字节，gzip 后 ' + packed.gzipBytes.toLocaleString('zh-CN') + ' 字节，Base64 内嵌后 ' + packed.base64Bytes.toLocaleString('zh-CN') + ' 字节。数据字节数与 CRC 已核对' + (packed.sha256Verified ? '，SHA-256 摘要一致。' : '。') + '本次由' + (packed.decoder === 'native-gzip' ? '浏览器原生解压器' : '内置兼容解压器') + '载入。';
+    $('build-provenance').textContent = '基于仓库版本 ' + (prov.source_commit || '本地源码') + '；构建时间 ' + (prov.generated_at || '见核验记录') + '。审核稿未推送。';
+  }
+  function attachPanZoom() {
+    const canvas = $('motion-canvas'), pointers = new Map();
+    let lastDistance = null;
+    canvas.addEventListener('wheel', function (e) { e.preventDefault(); state.zoom = Math.max(.5, Math.min(6, state.zoom * Math.exp(-e.deltaY * .0015))); render(); }, { passive: false });
+    canvas.addEventListener('pointerdown', function (e) { pointers.set(e.pointerId, [e.clientX, e.clientY]); canvas.setPointerCapture(e.pointerId); lastDistance = null; });
+    canvas.addEventListener('pointermove', function (e) {
+      if (!pointers.has(e.pointerId)) return;
+      const old = pointers.get(e.pointerId); pointers.set(e.pointerId, [e.clientX, e.clientY]);
+      if (pointers.size === 1) { state.pan[0] += e.clientX - old[0]; state.pan[1] += e.clientY - old[1]; }
+      else {
+        const values = Array.from(pointers.values()), d = Math.hypot(values[0][0] - values[1][0], values[0][1] - values[1][1]);
+        if (lastDistance && d > 0) state.zoom = Math.max(.5, Math.min(6, state.zoom * d / lastDistance));
+        lastDistance = d;
+      }
+      render();
+    });
+    function end(e) { pointers.delete(e.pointerId); lastDistance = null; }
+    canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
+  }
+  $('tab-explore').addEventListener('click', function () { setPanel('explore'); });
+  $('tab-audit').addEventListener('click', function () { setPanel('audit'); });
+  categoryNames.forEach(function (cat) { option($('category-select'), cat, cat); });
+  $('case-search').addEventListener('input', function () { filterCases(state.current && state.current.id); });
+  $('category-select').addEventListener('change', function () { filterCases(state.current && state.current.id); });
+  $('case-select').addEventListener('change', function () { selectCase(this.value); });
+  function nextCase(delta) {
+    if (!state.filtered.length) return;
+    const index = state.filtered.findIndex(function (c) { return c.id === state.current.id; });
+    selectCase(state.filtered[(index + delta + state.filtered.length) % state.filtered.length].id);
+  }
+  $('case-prev').addEventListener('click', function () { nextCase(-1); }); $('case-next').addEventListener('click', function () { nextCase(1); });
+  $('play').addEventListener('click', function () { if (state.playing) pause(); else play(); });
+  $('reset').addEventListener('click', function () { setAngle(0); });
+  $('step-back').addEventListener('click', function () { setAngle(Math.max(0, displayAngle() - 1.2)); });
+  $('step-next').addEventListener('click', function () { setAngle(Math.min(360, displayAngle() + 1.2)); });
+  $('angle-slider').addEventListener('input', function () { setAngle(this.value); });
+  $('speed').addEventListener('change', function () { state.speed = Number(this.value); });
+  ['show-trace', 'show-labels', 'show-guides', 'show-grid', 'show-joints'].forEach(function (id) { $(id).addEventListener('change', render); });
+  $('point-select').addEventListener('change', function () { state.point = this.value; buildCurve(); render(); });
+  $('component-select').addEventListener('change', function () { state.component = this.value; buildCurve(); render(); });
+  $('fit-view').addEventListener('click', function () { state.zoom = 1; state.pan = [0, 0]; render(); });
+  $('zoom-in').addEventListener('click', function () { state.zoom = Math.min(6, state.zoom * 1.2); render(); });
+  $('zoom-out').addEventListener('click', function () { state.zoom = Math.max(.5, state.zoom / 1.2); render(); });
+  $('curve-canvas').addEventListener('click', function (e) { const r = this.getBoundingClientRect(); setAngle(Math.max(0, Math.min(360, (e.clientX - r.left - 48) / (r.width - 65) * 360))); });
+  $('download-coordinates').addEventListener('click', function () {
+    const rows = [], c = state.current;
+    for (let a = 0; a <= 360; a += 10) {
+      if (c.kind === 'linkage') { const p = LinkageSolver.solve(c.model, a); Object.keys(p).forEach(function (name) { rows.push({ theta_deg: a, point: name, x: p[name][0], y: p[name][1] }); }); }
+      else { const p = CamSolver.pose(c.config, a); rows.push({ theta_deg: a, stroke: p.stroke, tip: p.tip, profile: p.profile }); }
+    }
+    download(c.id + '-coordinates-10deg.json', JSON.stringify({ case_id: c.id, units: 'mm', coordinates: rows }, null, 2));
+  });
+  $('download-model').addEventListener('click', function () { download(state.current.id + '-model.json', JSON.stringify(state.current.model || state.current.config, null, 2)); });
+  $('download-report').addEventListener('click', function () {
+    const c = state.current; download(c.id + '-verification.json', JSON.stringify({ case_id: c.id, report: c.report, animation: c.animation || null, continuous_proof: c.continuous_proof || null, source: c.source, dimension_note: c.dimension_note }, null, 2));
+  });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) pause(); });
+
+  const classes = document.body.classList;
+  const find = selector => document.querySelector(selector);
+  const details = find('.details-grid'), legend = $('legend'), tools = find('.panel-tools');
+  const controls = {inspect:'toggle-inspector',options:'toggle-options',filtering:'toggle-filters',inverse:'toggle-inverse'};
+  function toggle(key,on) {
+    classes.toggle(key,on);
+    $(controls[key]).setAttribute(key==='inverse'?'aria-pressed':'aria-expanded',String(on));
+  }
+  function fitLayout() {
+    state.zoom=1; state.pan=[0,0]; render();
+  }
+  function maximize(on) {
+    classes.toggle('maximized',on);
+    Object.keys(controls).forEach(k=>toggle(k,false));
+    $('toggle-maximize').textContent=on?'完整页面':'最大化';
+    if(on){
+      find('.sidebar').append(details);
+      $('options-box').prepend(legend);
+      find('.motion-card').prepend(tools);
+    }else{
+      $('case-body').append(details);
+      find('.transport').before(legend);
+      find('.panel-header').append(tools);
+    }
+    window.scrollTo(0,0); fitLayout();
+  }
+  $('toggle-maximize').onclick=()=>maximize(!classes.contains('maximized'));
+  Object.entries(controls).forEach(([key,id])=>{
+    $(id).onclick=()=>{
+      const show=!classes.contains(key);
+      if(key!=='inverse') ['inspect','options','filtering'].forEach(k=>toggle(k,false));
+      toggle(key,show); fitLayout();
+    };
+  });
+  $('close-inspector').onclick=()=>{toggle('inspect',false);fitLayout()};
+  document.addEventListener('pointerdown',e=>{
+    if(!e.target.closest('.filters,#toggle-filters')) toggle('filtering',false);
+    if(!e.target.closest('#options-box,#toggle-options')) toggle('options',false);
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key!=='Escape'||!classes.contains('maximized'))return;
+    const active=Object.keys(controls).find(k=>classes.contains(k));
+    if(active){toggle(active,false);fitLayout()}else maximize(false);
+  });
+  window.addEventListener('resize',()=>requestAnimationFrame(fitLayout));
+  if(window.ResizeObserver) new ResizeObserver(()=>render()).observe($('canvas-grid'));
+  maximize(true);
+  attachPanZoom(); populateAudit();
+  $('loading-state').hidden = true; $('explore-panel').hidden = false;
+  $('tab-explore').disabled = false; $('tab-audit').disabled = false;
+  window.LinkageReview = {
+    catalog: catalog,
+    compression: ReviewData.getInfo(),
+    selectCase: function (id) { selectCase(id); setPanel('explore'); },
+    setAngle: setAngle,
+    play: play,
+    pause: pause,
+    render: render,
+    getAssembly: function () { return state.scene; },
+    getState: function () { return { caseId: state.current && state.current.id, theta: state.theta, playing: state.playing, point: state.point, component: state.component, points: state.points, camPose: state.camPose, zoom: state.zoom, pan: state.pan.slice(), drawCount: state.drawCount, visibleCases: state.filtered.map(function (c) { return c.id; }) }; }
+  };
+  let initial = decodeURIComponent(location.hash.slice(1));
+  if (!catalog.cases.some(function (c) { return c.id === initial && c.primary; })) initial = catalog.cases.some(function (c) { return c.id === 'klann'; }) ? 'klann' : catalog.cases[0].id;
+  filterCases(initial); requestAnimationFrame(animate);
+
+})().catch(function (error) {
+  const fatal = document.getElementById('fatal');
+  fatal.textContent = '案例未能载入：' + error.message + '。请使用完整的审核 HTML 文件重新打开。';
+  fatal.hidden = false;
+  document.getElementById('loading-state').hidden = true;
+  document.getElementById('explore-panel').hidden = true;
+  document.getElementById('audit-panel').hidden = true;
+});
+</script>
+</body>
+</html>

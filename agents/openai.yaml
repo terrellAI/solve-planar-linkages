@@ -1,13 +1,13 @@
 interface:
-  display_name: 平面机构正向求解
-  short_description: 按刚体与运动副推导平面机构，分析连杆与尖顶凸轮，验证运动并生成同步动画
-  default_prompt: 使用 $solve-planar-linkages 分析机构图，先标注点类型、构件与运动副并确认拓扑，再正向求解并迭代尺寸，输出动画与每10度坐标数据。
-  icon_small: assets/icon.svg
-  icon_large: assets/icon.svg
+  display_name: "平面机构正向求解"
+  short_description: "确认刚体与运动副，正向求解连杆和尖顶凸轮，输出数据无损压缩的纯二维离线 HTML"
+  default_prompt: "使用 $solve-planar-linkages 分析机构图，确认刚体与运动副后正向求解，输出沿用机械制图 skill 样式的纯二维离线 HTML，保留 R/P 符号、每 10° 坐标及验证报告，内部数据无损压缩并核对解压一致性。"
+  icon_small: "assets/icon.svg"
+  icon_large: "assets/icon.svg"
 policy:
   products:
-  - chatgpt
-  - codex
-  - api
-  - atlas
+  - "chatgpt"
+  - "codex"
+  - "api"
+  - "atlas"
   allow_implicit_invocation: true

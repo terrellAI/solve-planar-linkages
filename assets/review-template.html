@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; font-src data:; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="light">
+  <title>平面机构 · 全案例审核</title>
+  <style id="mechanical-drawing-theme">
+    :root { color-scheme: light; --page: #f5f5f7; --paper: #fff; --ink: #1d1d1f; --muted: #65656d; --blue: #0071e3; --line: #e3e3e8; }
+    * { box-sizing: border-box; }
+    html { background: var(--page); }
+    body { margin: 0; min-width: 0; color: var(--ink); background: var(--page); }
+    body, button, select, input { font: 400 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    button, select { -webkit-tap-highlight-color: transparent; }
+    button { color: inherit; cursor: pointer; }
+    button:disabled { cursor: default; color: #98989e; background: #f0f0f3; border-color: #ececf0; }
+    button:focus-visible, select:focus-visible, summary:focus-visible, iframe:focus-visible, a:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+    h1, h2, h3, p { overflow-wrap: anywhere; }
+    h1 { margin: 0; font-size: clamp(27px, 4vw, 40px); font-weight: 650; line-height: 1.2; letter-spacing: -.035em; }
+    h2 { margin: 0; font-size: 22px; font-weight: 620; line-height: 1.35; letter-spacing: -.015em; }
+    h3 { margin: 0 0 8px; font-size: 18px; font-weight: 600; }
+    p { margin: 0; }
+    .course { width: min(1200px, 100%); margin: 0 auto; padding: 26px 12px max(28px, env(safe-area-inset-bottom)); }
+    .course-header { padding: 0 3px 20px; }
+    .eyebrow { margin: 0 0 9px; color: var(--blue); font-size: 16px; font-weight: 600; }
+    .subtitle { max-width: 70ch; margin-top: 10px; color: var(--muted); line-height: 1.65; }
+    .source-note { margin-top: 10px; color: var(--muted); font-size: 16px; line-height: 1.6; }
+    .course-parts { margin-bottom: 14px; padding: 15px 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); }
+    .part-status { font-weight: 600; color: var(--blue); }
+    .part-note { margin-top: 6px; color: var(--muted); font-size: 15px; }
+    .part-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .part-links a { display: block; max-width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #dce4ed; border-radius: 10px; color: #0068cf; background: #f0f6fe; text-decoration: none; overflow-wrap: anywhere; font-size: 15px; }
+    .part-links a[aria-current="page"] { color: #fff; background: var(--blue); border-color: var(--blue); }
+    .chooser { padding: 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; }
+    .case-field { display: block; min-width: 0; }
+    .case-field-label { display: block; margin-bottom: 7px; font-size: 16px; font-weight: 550; }
+    #case-select { display: block; width: 100%; min-width: 0; max-width: 100%; min-height: 48px; padding: 10px 34px 10px 12px; border: 1px solid #d4d4db; border-radius: 12px; background: #fff; color: var(--ink); font-size: 16px; text-overflow: ellipsis; }
+    .case-navigation { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; margin-top: 10px; }
+    .nav-button { min-width: 0; min-height: 46px; padding: 9px 12px; border: 1px solid #dce4ed; border-radius: 11px; background: #f0f6fe; color: #0068cf; font-weight: 550; white-space: nowrap; }
+    .case-count { min-width: 64px; padding: 0 4px; text-align: center; color: var(--muted); font-variant-numeric: tabular-nums; font-size: 16px; }
+    .lesson-panel { margin-top: 18px; overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: var(--paper); }
+    .case-heading { padding: 18px 16px 14px; border-bottom: 1px solid #ededf1; }
+    .case-meta { display: flex; flex-wrap: wrap; gap: 5px 15px; margin-bottom: 7px; color: var(--muted); font-size: 16px; line-height: 1.6; }
+    .case-meta > span { min-width: 0; overflow-wrap: anywhere; }
+    .case-number { color: var(--blue); font-weight: 600; }
+    .case-category { color: #52667b; }
+    .model-summary { display: grid; gap: 14px; margin: 17px 0 0; padding-top: 16px; border-top: 1px solid #ededf1; }
+    .model-summary > div { display: grid; grid-template-columns: 5em minmax(0, 1fr); gap: 10px; min-width: 0; }
+    .model-summary dt { margin: 0; color: var(--muted); font-weight: 550; font-size: 16px; line-height: 1.7; }
+    .model-summary dd { min-width: 0; margin: 0; line-height: 1.7; }
+    .model-source-basis { margin-top: 6px; color: var(--muted); }
+    .model-list { margin: 0; padding-left: 19px; }
+    .model-list li { overflow-wrap: anywhere; }
+    .model-list li + li { margin-top: 5px; }
+    .frame-shell { position: relative; min-width: 0; background: #f5f5f7; }
+    /* The child lesson uses a 100vh app and its own scrolling content area.
+       Keep a bounded viewport; never feed its scrollHeight back into height. */
+    #lesson-frame { display: block; width: 100%; max-width: 100%; height: clamp(680px, 86vh, 940px); height: clamp(680px, 86svh, 940px); border: 0; background: #f5f5f7; }
+    .loading { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 24px; background: #f8f9fb; text-align: center; color: var(--muted); z-index: 2; }
+    .loading-symbol { width: 42px; height: 42px; border: 3px solid #dce9f8; border-top-color: var(--blue); border-radius: 50%; animation: loading-spin 1.1s linear infinite; }
+    .loading.is-error .loading-symbol { display: none; }
+    .retry-button { min-height: 46px; padding: 10px 18px; border: 1px solid #d0ddee; border-radius: 12px; background: #fff; color: #0068cf; font-size: 16px; }
+    .reading { display: grid; gap: 14px; margin-top: 18px; }
+    .reading-card { min-width: 0; padding: 18px; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); }
+    .reading-card h2 { margin-bottom: 10px; font-size: 20px; }
+    .reading-card p { line-height: 1.8; }
+    .principle-paragraph + .principle-paragraph { margin-top: 12px; }
+    .textbook-list { margin: 0; padding-left: 1.4em; line-height: 1.8; }
+    .textbook-list li { min-width: 0; overflow-wrap: anywhere; }
+    .textbook-list li + li { margin-top: 8px; }
+    .textbook-subheading { margin: 18px 0 8px; }
+    .textbook-subheading:first-child { margin-top: 0; }
+    .answer { margin-top: 18px; padding-top: 3px; border-top: 1px solid var(--line); }
+    .answer > summary { min-height: 48px; padding: 12px 0 8px; color: #0068cf; cursor: pointer; font-weight: 550; overflow-wrap: anywhere; }
+    .answer p { margin-top: 7px; padding: 12px 14px; border-radius: 12px; background: #f0f6ff; white-space: pre-wrap; }
+    .goal-card { background: #f0f6ff; border-color: #dce9f9; }
+    .pitfall-card { background: #fbfbfd; }
+    .pitfall-card h2 { color: #5c5662; }
+    .checks { margin-top: 14px; padding: 0 18px; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
+    .checks > summary { min-height: 58px; padding: 14px 0; cursor: pointer; font-size: 17px; font-weight: 550; overflow-wrap: anywhere; }
+    .checks-total { display: block; margin: 3px 0 0 19px; color: var(--muted); font-size: 16px; font-weight: 400; }
+    .checks-list { padding: 0; margin: 2px 0 16px; list-style: none; }
+    .check-item { min-width: 0; padding: 14px 0; border-top: 1px solid #ededf1; }
+    .check-heading { display: flex; align-items: flex-start; gap: 9px; min-width: 0; margin-bottom: 9px; }
+    .check-name { min-width: 0; margin: 0; font-size: 16px; font-weight: 550; overflow-wrap: anywhere; }
+    .check-badge { flex: 0 0 auto; padding: 2px 8px; border-radius: 7px; font-size: 16px; white-space: nowrap; background: #f3f3f6; color: #65656d; }
+    .check-badge.pass { background: #edf7ef; color: #297342; }
+    .check-badge.review { background: #fff4df; color: #8b611c; }
+    .check-values { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; }
+    .check-values > div { min-width: 0; padding: 10px 12px; border-radius: 10px; background: #f7f7fa; }
+    .check-values dt { margin: 0 0 4px; color: var(--muted); font-size: 16px; }
+    .check-values dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; font-size: 16px; }
+    .parameters { margin-bottom: 18px; }
+    .parameters pre { max-width: 100%; margin: 0; padding: 12px; border-radius: 10px; background: #f7f7fa; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; font: inherit; }
+    .usage-examples { margin-top: 14px; padding: 0 18px; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); }
+    .usage-examples > summary { min-height: 58px; padding: 14px 0; cursor: pointer; font-size: 17px; font-weight: 550; overflow-wrap: anywhere; }
+    .usage-count { display: block; margin: 3px 0 0 19px; color: var(--muted); font-size: 16px; font-weight: 400; }
+    .usage-item { min-width: 0; padding: 16px 0; border-top: 1px solid #ededf1; }
+    .usage-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .usage-heading h3 { min-width: 0; flex: 1 1 150px; margin: 0; font-size: 17px; }
+    .copy-prompt { flex: 0 0 auto; min-width: 96px; min-height: 44px; padding: 8px 13px; border: 1px solid #dce4ed; border-radius: 10px; background: #f0f6fe; color: #0068cf; font-size: 16px; }
+    .usage-prompt { padding: 12px 14px; border-radius: 12px; background: #f7f7fa; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.75; -webkit-user-select: text; user-select: text; }
+    .usage-status { margin-top: 9px; color: var(--muted); font-size: 16px; line-height: 1.6; }
+    .course-footer { margin: 18px 3px 0; color: var(--muted); line-height: 1.7; font-size: 16px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+    [hidden] { display: none !important; }
+    @keyframes loading-spin { to { transform: rotate(360deg); } }
+    @media (min-width: 800px) {
+      .course { padding: 36px 24px 40px; }
+      .chooser { display: grid; grid-template-columns: minmax(0, 1fr) minmax(290px, 340px); align-items: end; gap: 20px; padding: 18px; }
+      .case-navigation { margin: 0; padding-bottom: 1px; }
+      .case-heading { padding: 20px 22px 17px; }
+      .model-summary { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 22px; }
+      .model-summary > div { display: block; }
+      .model-summary dt { margin-bottom: 7px; }
+      .reading { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: start; }
+      .principles-card { grid-column: 1; grid-row: 1 / span 2; }
+      .goal-card, .pitfall-card { grid-column: 2; }
+      .reading-card { padding: 22px; }
+    }
+    @media (max-width: 420px) {
+      .course { padding-left: 10px; padding-right: 10px; }
+      .chooser { padding: 12px; }
+      .nav-button { padding-left: 8px; padding-right: 8px; }
+      .case-heading { padding-left: 14px; padding-right: 14px; }
+      .check-values { grid-template-columns: minmax(0, 1fr); }
+      #lesson-frame { height: clamp(680px, 90vh, 860px); height: clamp(680px, 90svh, 860px); }
+    }
+    @media (prefers-reduced-motion: reduce) { .loading-symbol { animation: none; } }
+  </style>
+  <style id="linkage-layout">    .aux-control { min-height: 44px; display: inline-flex; gap: 8px; align-items: center; cursor: pointer; padding: 0 3px; white-space: nowrap; }
+    .aux-control input { appearance: none; -webkit-appearance: none; width: 42px; height: 26px; margin: 0; border: 0; border-radius: 15px; background: #c9c9d0; position: relative; flex: 0 0 auto; cursor: pointer; }
+    .aux-control input::after { content: ""; width: 20px; height: 20px; position: absolute; top: 3px; left: 3px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px #0002; }
+    .aux-control input:checked { background: var(--blue); }
+    .aux-control input:checked::after { transform: translateX(16px); }
+    .aux-control input:disabled { opacity: .42; cursor: default; }
+    .tool-button { min-width: 44px; min-height: 44px; padding: 0 10px; border-radius: 11px; background: #f5f5f7; }
+    .zoom-symbol { font-size: 25px; line-height: 1; }
+
+    :root { --teal:#218579; --orange:#b96d24; }
+    a { color:var(--blue); }
+    button, input, select { max-width:100%; }
+    button { min-height:44px; padding:9px 14px; border:1px solid var(--line); border-radius:11px; background:#fff; font-weight:550; }
+    button:hover:not(:disabled) { filter:brightness(.98); }
+    button.primary { background:var(--blue); border-color:var(--blue); color:#fff; }
+    button.soft { color:#0068cf; background:#f0f6fe; border-color:#dce4ed; }
+    input:focus-visible { outline:3px solid var(--blue); outline-offset:3px; }
+    input[type="search"] { width:100%; min-height:48px; padding:10px 12px; border:1px solid #d4d4db; border-radius:12px; background:#fff; }
+    input[type="range"] { min-width:0; width:100%; height:44px; margin:0; accent-color:var(--blue); cursor:pointer; }
+    select { min-width:0; width:100%; min-height:48px; padding:10px 34px 10px 12px; border:1px solid #d4d4db; border-radius:12px; background:#fff; }
+    .edition { display:flex; gap:8px 18px; flex-wrap:wrap; align-items:center; margin-top:14px; color:var(--muted); }
+    .pill { display:inline-flex; align-items:center; gap:7px; padding:3px 9px; border-radius:7px; background:#edf7ef; color:#297342; }
+    .pill::before { content:""; width:7px; height:7px; background:#3a9467; border-radius:50%; }
+    .stats { display:flex; gap:12px 24px; flex-wrap:wrap; margin:0 3px 18px; color:var(--muted); }
+    .stats strong { color:var(--ink); font-size:22px; font-weight:600; font-variant-numeric:tabular-nums; margin-right:4px; }
+    .top-tabs { display:flex; gap:8px; margin-bottom:14px; }
+    .top-tabs button { min-height:46px; padding:9px 20px; }
+    .top-tabs button[aria-pressed="true"] { background:var(--blue); border-color:var(--blue); color:#fff; }
+    .card { min-width:0; border:1px solid var(--line); border-radius:18px; background:var(--paper); }
+    .filters { grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr; gap:14px; padding-bottom:14px; margin-bottom:12px; border-bottom:1px solid #ededf1; }
+    .field { display:block; min-width:0; }
+    .field>span { display:block; margin-bottom:7px; font-size:16px; font-weight:550; }
+    .tag { color:#52667b; }
+    .case-description { max-width:86ch; margin-top:9px; color:var(--muted); line-height:1.7; }
+    .notice { background:#fff6e7; border:1px solid #efd8b0; border-radius:12px; padding:12px 14px; line-height:1.7; color:#79551c; margin-top:14px; }
+    .workspace { display:grid; grid-template-columns:minmax(0,1fr) 290px; gap:16px; align-items:start; padding:18px; background:var(--page); }
+    .motion-card { overflow:hidden; }
+    .panel-header { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; padding:12px 14px; border-bottom:1px solid #f0f0f3; }
+    .panel-header h3 { margin:0; }
+    .panel-tools { display:flex; gap:4px; align-items:center; }
+    .panel-tools button { border:0; }
+    .canvas-grid { display:grid; grid-template-columns:1fr; min-width:0; }
+    .canvas-grid.cam-mode { grid-template-columns:1fr 1fr; }
+    .canvas-box { min-width:0; position:relative; background:#fff; }
+    .canvas-caption { position:absolute; top:13px; left:14px; color:var(--muted); pointer-events:none; background:rgba(255,255,255,.94); padding:0 3px; font-size:16px; }
+    #motion-canvas,#inverse-canvas { display:block; width:100%; height:430px; touch-action:none; }
+    #motion-canvas { cursor:grab; }
+    #motion-canvas:active { cursor:grabbing; }
+    .inverse-wrap { border-left:1px solid #ededf1; }
+    .legend { padding:12px 16px; display:flex; flex-wrap:wrap; gap:8px 16px; color:var(--muted); font-size:16px; }
+    .legend span { display:inline-flex; align-items:center; gap:6px; }
+    .swatch { width:13px; height:13px; border-radius:3px; background:var(--blue); }
+    .transport { border-top:1px solid #ededf1; padding:12px 16px; background:#fafafc; }
+    .angle-row { display:flex; align-items:center; gap:12px; }
+    .angle-row label { flex:0 0 auto; color:var(--muted); }
+    .angle-value { min-width:78px; text-align:right; color:var(--blue); font-size:20px; font-weight:600; font-variant-numeric:tabular-nums; }
+    .transport-buttons { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:8px; }
+    .transport-buttons .primary { min-width:105px; min-height:50px; border-radius:13px; font-size:17px; font-weight:600; }
+    .transport-buttons>button:not(.primary) { background:#e9e9ee; border-color:#e9e9ee; }
+    .speed-field { display:flex; align-items:center; gap:8px; margin-left:auto; }
+    .speed-field select { width:91px; min-height:44px; padding:8px 24px 8px 8px; }
+    .view-options { display:flex; gap:4px 14px; align-items:center; flex-wrap:wrap; padding-top:10px; margin-top:12px; border-top:1px solid #ededf1; }
+    .motion-note { color:var(--muted); margin-top:9px; line-height:1.65; font-size:16px; }
+    .sidebar { display:grid; gap:16px; }
+    .side-card { padding:16px; }
+    .side-card h3 { margin-bottom:12px; }
+    .output-fields,.metrics { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px; }
+    .metrics { margin-top:14px; }
+    .metric { min-width:0; background:#f7f7fa; border-radius:10px; padding:10px 12px; }
+    .metric-label { color:var(--muted); font-size:16px; }
+    .metric-value { display:block; font-size:20px; font-weight:600; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; line-height:1.4; }
+    #curve-canvas { display:block; width:100%; height:205px; margin-top:8px; touch-action:pan-y; cursor:crosshair; }
+    .curve-summary { color:var(--muted); font-size:16px; line-height:1.6; }
+    .proof-badge { display:inline-flex; padding:3px 8px; border-radius:7px; background:#edf7ef; color:#297342; font-size:16px; margin-bottom:12px; }
+    .proof-badge.review { background:#fff4df; color:#8b611c; }
+    .compact-dl { margin:0; display:grid; gap:10px; }
+    .compact-dl>div { display:flex; justify-content:space-between; gap:10px; align-items:baseline; }
+    .compact-dl dt { color:var(--muted); }
+    .compact-dl dd { margin:0; text-align:right; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+    .scope-note { font-size:16px; line-height:1.7; color:var(--muted); margin-top:13px; }
+    .details-grid { display:grid; grid-template-columns:1.2fr 1fr; gap:16px; padding:0 18px 18px; align-items:start; background:var(--page); }
+    details.card { padding:0 18px; }
+    details>summary { min-height:58px; display:list-item; cursor:pointer; padding:16px 0; font-weight:550; }
+    details .detail-content { padding:0 0 18px; }
+    .focus-list { margin:0; padding-left:22px; line-height:1.8; }
+    .focus-list li+li { margin-top:5px; }
+    .steps { margin:15px 0 0; padding-left:22px; line-height:1.8; }
+    .steps li { padding:7px 0; }
+    .table-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; text-align:left; font-size:16px; }
+    th,td { padding:10px 9px; border-bottom:1px solid #ededf1; vertical-align:top; overflow-wrap:anywhere; }
+    th { font-weight:550; color:var(--muted); background:#fafafd; }
+    .downloads { display:flex; gap:8px; flex-wrap:wrap; padding-top:14px; }
+    .source-note { overflow-wrap:anywhere; }
+    .audit-intro { padding:22px; margin-bottom:16px; }
+    .audit-intro p { margin-top:10px; line-height:1.75; color:var(--muted); }
+    .audit-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:17px; }
+    .audit-stats .metric-value { font-size:24px; }
+    .audit-section { padding:22px; margin-bottom:16px; }
+    .audit-section>p { margin:9px 0 16px; color:var(--muted); line-height:1.7; }
+    .status-pass { color:#297342; background:#edf7ef; border-radius:7px; padding:2px 8px; white-space:nowrap; }
+    .status-fail { color:#a22e2e; background:#fff0ee; border-radius:7px; padding:2px 8px; white-space:nowrap; }
+    .test-id { display:block; color:var(--muted); font-size:16px; margin-top:4px; word-break:break-word; }
+    .audit-switch { min-height:44px; white-space:nowrap; }
+    .boundary-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .boundary-item { padding:16px; background:#f8f8fa; border:1px solid #ededf1; border-radius:12px; }
+    .boundary-item p { color:var(--muted); line-height:1.65; margin:7px 0 12px; }
+    .empty { padding:24px; color:var(--muted); text-align:center; margin-top:18px; }
+    .fatal { padding:18px; margin-bottom:16px; border-radius:12px; background:#fff0ee; border:1px solid #edc7c0; color:#922d28; line-height:1.7; }
+    .load-card { display:flex; align-items:center; justify-content:center; gap:14px; padding:28px; margin-bottom:18px; color:var(--muted); }
+    .load-card .loading-symbol { width:26px; height:26px; flex:0 0 auto; }
+    @media(min-width:800px) { .filters { padding-bottom:16px; margin-bottom:0; } }
+    @media(max-width:1000px) { .workspace { grid-template-columns:1fr; } .sidebar { grid-template-columns:1fr 1fr; } }
+    @media(max-width:680px) { .details-grid,.sidebar { grid-template-columns:1fr; } .workspace { padding:12px; } .details-grid { padding:0 12px 12px; } .canvas-grid.cam-mode { grid-template-columns:1fr; } .inverse-wrap { border-left:0; border-top:1px solid #ededf1; } #motion-canvas { height:360px; } #inverse-canvas { height:320px; } .transport { padding:12px; } .transport-buttons { gap:7px; } .transport-buttons button { padding:9px 11px; } .transport-buttons .primary { min-width:96px; } .speed-field { margin-left:0; flex:1; justify-content:flex-end; } .speed-field select { width:86px; } .angle-row { gap:8px; } .angle-value { min-width:74px; } .boundary-list,.audit-stats { grid-template-columns:1fr; } .audit-section,.audit-intro { padding:18px; } .top-tabs button { flex:1; } }
+  
+    body:not(.maximized) #toggle-maximize {grid-column:1/-1;margin-top:6px}
+    .focus-only {display:none}
+    .maximized .focus-only {display:block}
+    .maximized .course {width:100%;height:100vh;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);display:flex;flex-direction:column}
+    .maximized :is(.course-header,.stats,.top-tabs,.course-footer,.case-field-label,.panel-header,.case-meta,.case-heading h2,.case-description,.motion-note) {display:none}
+    .maximized #explore-panel,.maximized #case-body,.maximized .motion-card {display:flex;flex-direction:column;min-height:0;flex:1;margin:0;border:0;border-radius:0}
+    .maximized .chooser {display:flex;align-items:center;gap:6px;padding:6px 10px;border:0;border-bottom:1px solid var(--line);border-radius:0}
+    .maximized .case-field {flex:1}
+    .maximized .case-navigation {margin:0;display:flex;gap:4px;padding:0}
+    .maximized .chooser button {padding:6px 12px;white-space:nowrap}
+    .maximized .case-heading {padding:0;border:0}
+    .maximized .notice {margin:0;padding:4px 10px;border-radius:0}
+    .maximized .workspace {display:flex;align-items:stretch;position:relative;flex:1;min-height:0;gap:0;padding:0}
+    .maximized .canvas-grid {flex:1;min-height:0;grid-template: minmax(0,1fr) / minmax(0,1fr)}
+    .maximized .canvas-box canvas {position:absolute;inset:0;height:100%!important;width:100%}
+    .maximized .canvas-caption {z-index:1}
+    .maximized:not(.inverse) #inverse-wrap,.maximized:not(.inspect) .sidebar,.maximized:not(.options) #options-box,.maximized:not(.filtering) .filters {display:none}
+    .maximized.inverse .cam-mode {grid-template-columns:1fr 1fr}
+    .maximized .sidebar {width:min(360px,100%);overflow:auto;display:block;background:var(--page);padding:8px;z-index:4}
+    .maximized .sidebar>* {margin-bottom:8px}
+    .maximized .details-grid {display:block;padding:0}
+    .maximized .filters,.maximized #options-box {position:absolute;z-index:8;right:8px;top:64px;background:white;border:1px solid var(--line);border-radius:16px;padding:14px;width:min(520px,100% - 16px);box-shadow:0 8px 32px #20354b22;max-height:70dvh;overflow:auto}
+    .maximized #options-box {top:6px;width:min(380px,100% - 16px)}
+    .maximized .legend {padding:8px 0}
+    .maximized .transport {display:flex;align-items:center;gap:14px;padding:6px 12px}
+    .maximized .transport-buttons {margin:0;order:-1;flex-wrap:nowrap}
+    .maximized .angle-row {flex:1;min-width:0}
+    .maximized .panel-tools {position:absolute;right:10px;top:8px;z-index:2}
+    .maximized .motion-card {position:relative;min-width:0}
+    .maximized button[aria-expanded=true],.maximized #toggle-inverse[aria-pressed=true] {color:white;background:var(--blue)}
+    #toggle-maximize {color:#0068cf}
+    @media(max-width:1000px){
+      .maximized .sidebar {position:absolute;inset:0 0 0 auto;box-shadow:-4px 0 24px #0001}
+      .maximized .case-count,.maximized .nav-text,.maximized .speed-field span,.maximized .angle-row label {display:none}
+      .maximized .chooser button {min-width:44px;padding:5px}
+      .maximized .canvas-caption {display:none}
+      .maximized .nav-button {font-size:22px}
+      .maximized .speed-field {margin:0}
+    }
+    @media(max-width:740px){
+      .maximized .chooser {padding:4px;gap:4px;flex-wrap:wrap}
+      .maximized .case-field {flex:1 1 calc(100% - 104px)}
+      .maximized .chooser>.focus-only,.maximized #toggle-maximize {flex:1 0 auto}
+      .maximized .filters {top:105px}
+      .maximized .transport {display:block;padding:2px 6px 6px}
+      .maximized .transport-buttons {gap:4px;justify-content:space-between}
+      .maximized .transport-buttons button {padding:4px;min-width:44px}
+      .maximized .transport-buttons .primary {min-width:78px;min-height:44px}
+      .maximized .speed-field select {width:72px;padding:4px}
+      .maximized.inverse .cam-mode {grid-template-columns:1fr}
+      .maximized.inverse .cam-mode>.canvas-box:first-child,.maximized.inverse .panel-tools {display:none}
+      .maximized.inverse .inverse-wrap .canvas-caption {display:block}
+      .maximized .panel-tools {top:4px;right:4px}
+    }
+    @media(max-width:355px){.maximized #reset {display:none}}
+    @media(max-height:500px) and (min-width:560px){
+      .maximized .chooser {flex-wrap:nowrap}
+      .maximized .chooser>.focus-only,.maximized #toggle-maximize {flex:0 0 auto}
+      .maximized .case-field {flex:1}
+      .maximized .transport {display:flex;gap:4px}
+      .maximized .transport-buttons button {padding:4px;min-width:44px;min-height:44px}
+      .maximized .filters {top:58px}
+    }
+  </style>
+</head>
+<!-- Bundled inflater licenses
+pako 2.1.0
+Source: https://github.com/nodeca/pako/tree/2.1.0
+Distribution: https://registry.npmjs.org/pako/-/pako-2.1.0.tgz
+Bundled pako_inflate.min.js SHA-256: fa226c8e1e3556993260e6a5c1fe94e225da59b3418a06811fdc51d308f8bb43
+
+(The MIT License)
+
+Copyright (C) 2014-2017 by Vitaly Puzrin and Andrei Tuputcyn
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+Zlib source notice (from lib/zlib/inflate.js):
+'use strict';
+
+// (C) 1995-2013 Jean-loup Gailly and Mark Adler
+// (C) 2014-2017 Vitaly Puzrin and Andrey Tupitsin
+//
+// This software is provided 'as-is', without any express or implied
+// warranty. In no event will the authors be held liable for any damages
+// arising from the use of this software.
+//
+// Permission is granted to anyone to use this software for any purpose,
+// including commercial applications, and to alter it and redistribute it
+// freely, subject to the following restrictions:
+//
+// 1. The origin of this software must not be misrepresented; you must not
+//   claim that you wrote the original software. If you use this software
+//   in a product, an acknowledgment in the product documentation would be
+//   appreciated but is not required.
+// 2. Altered source versions must be plainly marked as such, and must not be
+//   misrepresented as being the original software.
+// 3. This notice may not be removed or altered from any source distribution.
+
+
+-->
+<body class="maximized">
+<main class="course">
+  <header class="course-header">
+    <p class="eyebrow">平面机构 · 运动学案例与验证</p>
+    <h1>平面机构运动</h1>
+    <p class="subtitle">选择机构，拖动输入角，观察构件、运动副和输出轨迹。连杆与凸轮均由原始模型实时求解，可核对每个位置的坐标与验证依据。</p>
+    <div class="edition"><span class="pill">单文件 · 离线可用</span><span>平面视图审核稿 · 2026.12.30</span></div>
+  </header>
+  <div class="stats" aria-label="案例覆盖"><span><strong id="stat-primary">—</strong>个运动示例</span><span><strong id="stat-boundary">—</strong>个边界样例</span><span><strong id="stat-tests">—</strong>项自动验证</span></div>
+  <nav class="top-tabs" aria-label="页面内容"><button id="tab-explore" aria-pressed="true" disabled>运动案例</button><button id="tab-audit" aria-pressed="false" disabled>验证记录</button></nav>
+  <div id="fatal" class="fatal" role="alert" hidden></div>
+  <div id="loading-state" class="load-card card" role="status"><span class="loading-symbol" aria-hidden="true"></span><span>正在读取内置案例…</span></div>
+  <section id="explore-panel" hidden>
+    <section class="chooser" aria-label="选择机构案例">
+      <div class="filters">
+        <label class="field"><span>查找案例</span><input id="case-search" type="search" placeholder="机构名、编号或关键词" autocomplete="off"></label>
+        <label class="field"><span>机构类别</span><select id="category-select"><option value="">全部运动示例</option></select></label>
+      </div>
+      <label class="case-field" for="case-select"><span class="case-field-label">选择案例</span><select id="case-select" aria-describedby="case-count"></select></label>
+      <div class="case-navigation" aria-label="切换案例"><button id="case-prev" aria-label="上一案例" class="nav-button" type="button">←<span class="nav-text"> 上一案例</span></button><span id="case-count" class="case-count">0 / 0</span><button id="case-next" aria-label="下一案例" class="nav-button" type="button"><span class="nav-text">下一案例 </span>→</button></div>
+    <button class="focus-only" id="toggle-filters">筛选</button>
+      <button class="focus-only" id="toggle-options">显示</button>
+      <button class="focus-only" id="toggle-inverse" hidden>反转法</button>
+      <button class="focus-only" id="toggle-inspector">数据</button>
+      <button id="toggle-maximize">完整页面</button>
+    </section>
+    <div id="empty" class="empty card" hidden>没有匹配的案例，请调整搜索词或分类。</div>
+    <div id="case-body" class="lesson-panel">
+      <header class="case-heading">
+        <div class="case-meta"><span id="case-category" class="tag"></span><span id="case-id" class="case-number"></span></div>
+        <h2 id="case-title"></h2><p id="case-description" class="case-description"></p>
+        <div id="case-warning" class="notice" hidden></div>
+      </header>
+      <div class="workspace">
+        <section class="motion-card card" aria-label="机构运动视窗">
+          <div class="panel-header"><h3 id="motion-heading">构件与运动副</h3><div class="panel-tools"><button class="tool-button zoom-symbol" id="zoom-out" aria-label="缩小视图">−</button><button class="tool-button zoom-symbol" id="zoom-in" aria-label="放大视图">＋</button><button class="tool-button" id="fit-view" title="适应全图">全图</button></div></div>
+          <div id="canvas-grid" class="canvas-grid">
+            <div class="canvas-box"><span id="motion-caption" class="canvas-caption">平面机构 · 实时求解</span><canvas id="motion-canvas" aria-label="可拖动和缩放的二维机构运动图"></canvas></div>
+            <div id="inverse-wrap" class="canvas-box inverse-wrap" hidden><span class="canvas-caption">反转法 · 逐点构造轮廓</span><canvas id="inverse-canvas" aria-label="凸轮反转构造"></canvas></div>
+          </div>
+          <div id="legend" class="legend"><span><i class="swatch"></i>输入构件</span><span><i class="swatch teal"></i>连杆 / 刚体</span><span><i class="swatch orange"></i>观察点</span><span><i class="swatch gray"></i>固定支撑 / 导轨</span></div>
+          <div class="transport">
+            <div class="angle-row"><label for="angle-slider">输入角</label><input id="angle-slider" type="range" min="0" max="360" step="0.1" value="0"><output id="angle-value" class="angle-value">0.0°</output></div>
+            <div class="transport-buttons"><button id="play" class="primary">开始运动</button><button id="step-back" aria-label="后退一帧">−1.2°</button><button id="step-next" aria-label="前进一帧">＋1.2°</button><button id="reset">重播</button><label class="speed-field" for="speed"><span>速度</span><select id="speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label></div>
+            <div id="options-box"><div class="view-options"><label class="aux-control"><input id="show-trace" type="checkbox" checked>显示轨迹</label><label class="aux-control"><input id="show-labels" type="checkbox" checked>点名</label><label class="aux-control"><input id="show-guides" type="checkbox" checked>辅助线</label><label class="aux-control"><input id="show-joints" type="checkbox" checked>运动副符号</label><label class="aux-control"><input id="show-grid" type="checkbox">坐标网格</label></div>
+            </div><p id="motion-note" class="motion-note">拖动画面平移，滚轮或双指缩放。1× 为每圈 6 秒。绿色圆弧表示转动副，双向箭头表示移动副；点名、辅助线和轨迹可独立开关。</p>
+          </div>
+        </section>
+        <aside class="sidebar"><button class="focus-only soft" id="close-inspector">收起数据 ×</button><p class="focus-only" id="brief"></p>
+          <section class="side-card card">
+            <h3>观察输出</h3>
+            <div class="output-fields"><label class="field"><span>观察点</span><select id="point-select"></select></label><label class="field"><span>曲线</span><select id="component-select"><option value="x">x 坐标</option><option value="y">y 坐标</option><option value="s">行程 s</option></select></label></div>
+            <div class="metrics"><div class="metric"><span class="metric-label" id="metric-x-label">x / mm</span><strong class="metric-value" id="metric-x">—</strong></div><div class="metric"><span class="metric-label" id="metric-y-label">y / mm</span><strong class="metric-value" id="metric-y">—</strong></div></div>
+            <canvas id="curve-canvas" aria-label="输出坐标随输入角变化曲线，点击可定位角度"></canvas>
+            <p id="curve-summary" class="curve-summary"></p>
+          </section>
+          <section class="side-card card">
+            <h3>本例几何核验</h3><div id="case-proof-badge" class="proof-badge">0.1° 采样通过</div>
+            <dl class="compact-dl"><div><dt>采样姿态</dt><dd id="sample-count">—</dd></div><div><dt>最大约束残差</dt><dd id="max-residual">—</dd></div><div><dt>周期闭合误差</dt><dd id="closure-error">—</dd></div><div id="margin-row"><dt>导轨最小轴向余量</dt><dd id="guide-margin">—</dd></div><div id="live-row"><dt>当前姿态残差</dt><dd id="live-residual">—</dd></div></dl>
+            <p id="scope-note" class="scope-note">采样验证与连续可达性证明分别记录。</p>
+          </section>
+        </aside>
+      </div>
+      <div class="details-grid">
+        <details class="card" open><summary>看懂这个机构</summary><div class="detail-content"><ul id="focus-list" class="focus-list"></ul><ol id="step-list" class="steps"></ol></div></details>
+        <details class="card"><summary>尺寸、数据与来源</summary><div class="detail-content"><div class="table-wrap"><table><thead><tr><th>几何量</th><th>数值 / 说明</th></tr></thead><tbody id="parameter-table"></tbody></table></div><p id="dimension-note" class="source-note"></p><p id="source-note" class="source-note"></p><div class="downloads"><button id="download-coordinates" class="soft">每 10° 坐标</button><button id="download-model">模型参数</button><button id="download-report">核验记录</button></div></div></details>
+      </div>
+    </div>
+  </section>
+  <section id="audit-panel" hidden>
+    <div class="audit-intro card"><h2>全部案例，逐项核对。</h2><p>这里保留原有测试、浏览器求解对照及边界案例。预期拒绝的输入单独记录；“采样通过”不会替代连续性证明。</p><div class="audit-stats"><div class="metric"><span class="metric-label">主要运动示例</span><strong id="audit-primary" class="metric-value"></strong></div><div class="metric"><span class="metric-label">自动测试</span><strong id="audit-tests" class="metric-value"></strong></div><div class="metric"><span class="metric-label">几何采样步长</span><strong class="metric-value">0.1°</strong></div></div></div>
+    <section class="audit-section card"><h2>机构与凸轮覆盖</h2><p id="coverage-summary"></p><div class="table-wrap"><table class="audit-table"><thead><tr><th>案例</th><th>证据</th><th>残差 / mm</th><th>查看</th></tr></thead><tbody id="coverage-table"></tbody></table></div></section>
+    <section class="audit-section card"><h2>自动测试结果</h2><p id="test-summary"></p><div class="table-wrap"><table><thead><tr><th>测试与覆盖范围</th><th>结果</th></tr></thead><tbody id="test-table"></tbody></table></div></section>
+    <section class="audit-section card"><h2>边界与反例</h2><p>零行程、离散行程和不连续行程都沿用相同的反转公式。不连续反例保留角度检查，关闭自动播放。</p><div id="boundary-list" class="boundary-list"></div></section>
+    <section class="audit-section card"><h2>离线文件与数据完整性</h2><p id="compression-summary">案例、原始模型、来源与测试结果使用内置无损压缩保存。</p><p>浏览器在本地恢复完整数据；缺少原生 gzip 解压支持时使用随文件内置的解压器。</p></section>
+    <section class="audit-section card"><h2>使用范围</h2><p>已有案例使用确认的拓扑和声明的尺寸。新图仍需先确认刚体、运动副和装配分支。平面图按声明的刚体点组与运动副绘制，坐标保持原有尺寸和连接；交叉线不会自动形成铰点。</p><p>槽轮、棘轮、齿轮及目录中标为待验证的机构仍保留原有适用范围；没有可运行模型的方向不计入本页案例数量。</p><p id="build-provenance" class="source-note"></p></section>
+  </section>
+  <footer class="course-footer"><p>平面机构正向求解 · solve-planar-linkages</p><p>内置数据与代码均在本文件中。页面打开后无需联网、Python 或 AI 调用。</p></footer>
+</main>
+<noscript><p>请在浏览器中启用 JavaScript，以查看离线机构动画与案例。</p></noscript>
+<script id="review-data" type="application/json">__REVIEW_DATA__</script>
+<script>__PAKO_INFLATE__</script>
+<script>__REVIEW_CODEC__</script>
+<script>__LINKAGE_SOLVER__</script>
+<script>__CAM_SOLVER__</script>
+<script>__PLANAR_RENDERER__</script>
+<script>__REVIEW_PLAYER__</script>
+</body>
+</html>
